@@ -1,0 +1,867 @@
+dataset: recette_rag_banque_particuliers
+version: '1.0'
+date: '2026-12-10'
+auteur: Henri Cécé Balamou
+corpus: Service-Public.gouv.fr / DILA — Thème Argent (38 fiches curées)
+cases:
+- id: REC-001
+  origine: atelier_metier
+  atelier: AT-01
+  type: nominal
+  theme: compte bancaire
+  criticite: haute
+  question: Une banque refuse de m'ouvrir un compte alors que je n'en ai aucun en France, quel recours ?
+  reponse_attendue: Vous pouvez saisir la Banque de France pour activer la procédure du droit au compte.
+  points_obligatoires:
+  - Banque de France
+  - droit au compte
+  sources_attendues:
+  - doc_id: F2417
+    titre: 'Refus d''ouverture de compte bancaire : droit au compte'
+  comportement_attendu: repondre
+- id: REC-002
+  origine: redaction_manuelle
+  type: nominal
+  theme: compte bancaire
+  criticite: haute
+  question: Comment faire une procuration bancaire pour autoriser un proche à gérer mon compte ?
+  reponse_attendue: Contactez votre banque pour signer une procuration bancaire désignant le mandataire.
+  points_obligatoires:
+  - banque
+  - procuration
+  sources_attendues:
+  - doc_id: F1474
+    titre: Comment faire une procuration bancaire ?
+  comportement_attendu: repondre
+- id: REC-003
+  origine: redaction_manuelle
+  type: nominal
+  theme: compte bancaire
+  criticite: moyenne
+  question: Que recense le fichier national des comptes bancaires Ficoba ?
+  reponse_attendue: Ficoba liste les comptes bancaires ouverts en France ainsi que les coffres-forts loués.
+  points_obligatoires:
+  - Ficoba
+  - comptes bancaires
+  sources_attendues:
+  - doc_id: F2233
+    titre: Fichier des comptes bancaires et assimilés (Ficoba)
+  comportement_attendu: repondre
+- id: REC-004
+  origine: redaction_manuelle
+  type: nominal
+  theme: moyens de paiement
+  criticite: haute
+  question: Quelle est la différence entre chèque barré, chèque certifié et chèque de banque ?
+  reponse_attendue: Ils offrent des niveaux de contrainte et de garantie différents pour l'émetteur et le bénéficiaire.
+  points_obligatoires:
+  - chèque
+  - garantie
+  sources_attendues:
+  - doc_id: F2403
+    titre: Quelle est la différence entre chèque barré, certifié ou chèque de banque ?
+  comportement_attendu: repondre
+- id: REC-005
+  origine: atelier_metier
+  atelier: AT-01
+  type: nominal
+  theme: litiges bancaires
+  criticite: haute
+  question: Comment recourir au médiateur bancaire en cas de litige non résolu avec ma banque ?
+  reponse_attendue: Après réclamation auprès de la banque, vous pouvez saisir gratuitement le médiateur bancaire.
+  points_obligatoires:
+  - litige
+  - médiateur bancaire
+  sources_attendues:
+  - doc_id: F20523
+    titre: 'Médiateur bancaire : comment y recourir ?'
+  comportement_attendu: repondre
+- id: REC-006
+  origine: redaction_manuelle
+  type: nominal
+  theme: moyens de paiement
+  criticite: moyenne
+  question: Quels moyens de paiement puis-je utiliser lors d'un voyage à l'étranger ?
+  reponse_attendue: Espèces, carte bancaire ou chèque selon que le pays utilise ou non l'euro.
+  points_obligatoires:
+  - étranger
+  - carte bancaire
+  sources_attendues:
+  - doc_id: F2404
+    titre: Comment payer à l'étranger ?
+  comportement_attendu: repondre
+- id: REC-007
+  origine: redaction_manuelle
+  type: nominal
+  theme: moyens de paiement
+  criticite: basse
+  question: Quelles sont les possibilités pour effectuer un retrait d'espèces en France et à l'étranger ?
+  reponse_attendue: Les modalités de retrait d'argent liquide diffèrent selon que l'opération a lieu en France ou
+    à l'étranger.
+  points_obligatoires:
+  - espèces
+  - retrait
+  sources_attendues:
+  - doc_id: F2421
+    titre: Retrait d'espèces
+  comportement_attendu: repondre
+- id: REC-008
+  origine: atelier_metier
+  atelier: AT-01
+  type: nominal
+  theme: incidents bancaires
+  criticite: haute
+  question: Dans quels cas suis-je en situation d'incident de paiement sur mon compte ?
+  reponse_attendue: Un dépassement de découvert autorisé ou le rejet d'un chèque, virement ou prélèvement.
+  points_obligatoires:
+  - découvert
+  - incident de paiement
+  sources_attendues:
+  - doc_id: F18777
+    titre: Incidents de paiement
+  comportement_attendu: repondre
+- id: REC-009
+  origine: redaction_manuelle
+  type: nominal
+  theme: crédit immobilier
+  criticite: haute
+  question: Peut-on rembourser son crédit immobilier par anticipation avant la fin du contrat ?
+  reponse_attendue: Oui, le remboursement anticipé partiel ou total est possible selon les conditions du contrat.
+  points_obligatoires:
+  - anticipation
+  - crédit immobilier
+  sources_attendues:
+  - doc_id: F1669
+    titre: Peut-on rembourser son crédit immobilier par anticipation ?
+  comportement_attendu: repondre
+- id: REC-010
+  origine: redaction_manuelle
+  type: nominal
+  theme: crédit immobilier
+  criticite: moyenne
+  question: Comment renégocier son crédit immobilier ou le faire racheter par une autre banque ?
+  reponse_attendue: Demandez une renégociation à votre banque ou un rachat de crédit auprès d'un autre établissement.
+  points_obligatoires:
+  - crédit immobilier
+  sources_attendues:
+  - doc_id: F146
+    titre: Comment renégocier ou obtenir le rachat de son crédit immobilier ?
+  comportement_attendu: repondre
+- id: REC-011
+  origine: redaction_manuelle
+  type: nominal
+  theme: assurance emprunteur
+  criticite: haute
+  question: La banque peut-elle exiger une assurance emprunteur pour accorder un crédit immobilier ?
+  reponse_attendue: Oui, l'organisme prêteur peut exiger un contrat d'assurance avant l'offre de crédit immobilier.
+  points_obligatoires:
+  - assurance
+  - crédit immobilier
+  sources_attendues:
+  - doc_id: F1671
+    titre: Comment obtenir un contrat d'assurance emprunteur pour un crédit immobilier ?
+  comportement_attendu: repondre
+- id: REC-012
+  origine: atelier_metier
+  atelier: AT-02
+  type: nominal
+  theme: assurance emprunteur
+  criticite: haute
+  question: À quoi sert la convention Aeras pour l'assurance d'un crédit immobilier ?
+  reponse_attendue: La convention Aeras facilite l'accès à l'assurance et au prêt en cas de risque aggravé de santé.
+  points_obligatoires:
+  - Aeras
+  - assurance
+  sources_attendues:
+  - doc_id: F20520
+    titre: 'Assurance d''un crédit immobilier : à quoi sert la convention Aeras ?'
+  comportement_attendu: repondre
+- id: REC-013
+  origine: redaction_manuelle
+  type: nominal
+  theme: crédit immobilier
+  criticite: moyenne
+  question: Que devient la vente immobilière lorsque le crédit immobilier est refusé ?
+  reponse_attendue: La vente conclue sous condition suspensive d'obtention du prêt est annulée si le crédit est
+    refusé.
+  points_obligatoires:
+  - crédit immobilier
+  - vente
+  sources_attendues:
+  - doc_id: F1673
+    titre: Que devient la vente lorsque le crédit immobilier est refusé ?
+  comportement_attendu: repondre
+- id: REC-014
+  origine: redaction_manuelle
+  type: nominal
+  theme: crédit immobilier
+  criticite: moyenne
+  question: Que devient le crédit immobilier lorsque la vente du logement est annulée ?
+  reponse_attendue: L'annulation ou la résolution de la vente entraîne la résolution du contrat de crédit immobilier.
+  points_obligatoires:
+  - crédit immobilier
+  - vente
+  sources_attendues:
+  - doc_id: F1701
+    titre: Que devient le crédit immobilier lorsque la vente est annulée ?
+  comportement_attendu: repondre
+- id: REC-015
+  origine: redaction_manuelle
+  type: nominal
+  theme: assurance emprunteur
+  criticite: moyenne
+  question: Que couvrent les garanties décès, invalidité et incapacité d'une assurance de prêt immobilier ?
+  reponse_attendue: Elles prennent en charge tout ou partie des échéances en cas de décès, d'invalidité ou d'incapacité.
+  points_obligatoires:
+  - décès
+  - invalidité
+  sources_attendues:
+  - doc_id: F21128
+    titre: 'Assurer un prêt immobilier : que sont la garantie décès, invalidité, incapacité ?'
+  comportement_attendu: repondre
+- id: REC-016
+  origine: atelier_metier
+  atelier: AT-02
+  type: nominal
+  theme: assurance emprunteur
+  criticite: moyenne
+  question: Comment fonctionne l'assurance perte d'emploi attachée à un prêt immobilier ?
+  reponse_attendue: C'est une garantie facultative couvrant sous conditions le prêt en cas de licenciement.
+  points_obligatoires:
+  - perte d'emploi
+  - assurance
+  sources_attendues:
+  - doc_id: F21129
+    titre: 'Prêt immobilier : comment fonctionne l''assurance perte d''emploi ?'
+  comportement_attendu: repondre
+- id: REC-017
+  origine: redaction_manuelle
+  type: nominal
+  theme: crédit immobilier
+  criticite: haute
+  question: Quelles sont les caractéristiques du prêt à taux zéro (PTZ) ?
+  reponse_attendue: Le PTZ est un prêt aidé sans intérêts accordé sous conditions de ressources pour la résidence
+    principale.
+  points_obligatoires:
+  - PTZ
+  sources_attendues:
+  - doc_id: F10871
+    titre: Prêt à taux zéro (PTZ ou PTZ+)
+  comportement_attendu: repondre
+- id: REC-018
+  origine: redaction_manuelle
+  type: nominal
+  theme: crédit consommation
+  criticite: moyenne
+  question: Qu'est-ce qu'un crédit renouvelable (ou crédit revolving) ?
+  reponse_attendue: Il met à disposition une somme d'argent réutilisable au fur et à mesure des remboursements.
+  points_obligatoires:
+  - crédit renouvelable
+  sources_attendues:
+  - doc_id: F2436
+    titre: Crédit renouvelable ou crédit revolving
+  comportement_attendu: repondre
+- id: REC-019
+  origine: redaction_manuelle
+  type: nominal
+  theme: crédit consommation
+  criticite: haute
+  question: Quelles sont les obligations de la banque avant la signature d'un crédit à la consommation ?
+  reponse_attendue: La banque doit informer l'emprunteur et vérifier sa capacité à rembourser les échéances.
+  points_obligatoires:
+  - crédit à la consommation
+  - rembourser
+  sources_attendues:
+  - doc_id: F2440
+    titre: 'Crédit à la consommation : obligations de la banque'
+  comportement_attendu: repondre
+- id: REC-020
+  origine: atelier_metier
+  atelier: AT-02
+  type: nominal
+  theme: surendettement
+  criticite: haute
+  question: Quelles sont les obligations d'une banque face à un client au dossier de surendettement recevable ?
+  reponse_attendue: Dès la recevabilité par la commission, la banque est soumise à des obligations et interdictions
+    spécifiques.
+  points_obligatoires:
+  - surendettement
+  - obligations
+  sources_attendues:
+  - doc_id: F22131
+    titre: Quelles sont les obligations d'une banque face à un client en surendettement ?
+  comportement_attendu: repondre
+- id: REC-021
+  origine: redaction_manuelle
+  type: nominal
+  theme: surendettement
+  criticite: haute
+  question: En quoi consiste le plan conventionnel de redressement en cas de surendettement ?
+  reponse_attendue: La commission de surendettement propose un plan conventionnel entre le débiteur et ses créanciers.
+  points_obligatoires:
+  - plan conventionnel
+  - commission de surendettement
+  sources_attendues:
+  - doc_id: F16982
+    titre: 'Surendettement : plan conventionnel de redressement'
+  comportement_attendu: repondre
+- id: REC-022
+  origine: redaction_manuelle
+  type: nominal
+  theme: épargne
+  criticite: moyenne
+  question: Comment fonctionne un Plan épargne logement (PEL) ?
+  reponse_attendue: Le PEL est une épargne réglementée permettant d'épargner et d'obtenir un prêt immobilier.
+  points_obligatoires:
+  - PEL
+  sources_attendues:
+  - doc_id: F16140
+    titre: Plan épargne logement (PEL)
+  comportement_attendu: repondre
+- id: REC-023
+  origine: redaction_manuelle
+  type: nominal
+  theme: crédit hypothécaire
+  criticite: basse
+  question: Qu'est-ce que le prêt viager hypothécaire ?
+  reponse_attendue: Un prêt garanti par une hypothèque sur un logement, remboursable au décès ou à la vente.
+  points_obligatoires:
+  - viager hypothécaire
+  sources_attendues:
+  - doc_id: F16242
+    titre: Prêt viager hypothécaire
+  comportement_attendu: repondre
+- id: REC-024
+  origine: redaction_manuelle
+  type: nominal
+  theme: financement auto
+  criticite: moyenne
+  question: Quelle est la différence entre une LOA et une LLD pour louer une voiture ?
+  reponse_attendue: La LOA inclut une option d'achat final du véhicule contrairement à la location longue durée.
+  points_obligatoires:
+  - location
+  sources_attendues:
+  - doc_id: F2437
+    titre: 'Location de voiture : LOA (location avec option d''achat) ou LLD (location longue durée)'
+  comportement_attendu: repondre
+- id: REC-025
+  origine: redaction_manuelle
+  type: nominal
+  theme: assurance habitation
+  criticite: moyenne
+  question: Dans quelles conditions peut-on résilier son contrat d'assurance habitation ?
+  reponse_attendue: La fiche détaille les motifs et délais légaux permettant de résilier son assurance habitation.
+  points_obligatoires:
+  - assurance habitation
+  - résiliation
+  sources_attendues:
+  - doc_id: F19083
+    titre: 'Assurance habitation : résiliation du contrat'
+  comportement_attendu: repondre
+- id: REC-026
+  origine: atelier_metier
+  atelier: AT-02
+  type: cas_limite
+  theme: crédit immobilier
+  criticite: haute
+  question: Le PTZ, le PAS et le prêt conventionné sont-ils réservés à la résidence principale ?
+  reponse_attendue: Oui, ces prêts réglementés servent en principe à financer la résidence principale.
+  points_obligatoires:
+  - résidence principale
+  - PTZ
+  sources_attendues:
+  - doc_id: F1269
+    titre: 'PTZ, PAS, prêt conventionné : est-ce réservé à la résidence principale ?'
+  - doc_id: F10871
+    titre: Prêt à taux zéro (PTZ ou PTZ+)
+  comportement_attendu: repondre
+- id: REC-027
+  origine: redaction_manuelle
+  type: cas_limite
+  theme: crédit immobilier
+  criticite: moyenne
+  question: Quand peut-on mettre en location un logement acheté avec un PTZ ou un PAS ?
+  reponse_attendue: La mise en location est restreinte durant les premières années suivant le prêt sauf exceptions.
+  points_obligatoires:
+  - location
+  - PTZ
+  sources_attendues:
+  - doc_id: F1275
+    titre: Quand mettre en location le logement acheté avec un PTZ, prêt conventionné ou PAS ?
+  comportement_attendu: repondre
+- id: REC-028
+  origine: redaction_manuelle
+  type: cas_limite
+  theme: crédit immobilier
+  criticite: moyenne
+  question: Que devient le prêt à taux zéro (PTZ) en cas de revente du logement ?
+  reponse_attendue: Le PTZ doit en principe être remboursé à la revente ou peut être transféré sous conditions.
+  points_obligatoires:
+  - PTZ
+  - revente
+  sources_attendues:
+  - doc_id: F22110
+    titre: Que devient le prêt à taux zéro (PTZ) en cas de revente du logement ?
+  comportement_attendu: repondre
+- id: REC-029
+  origine: atelier_metier
+  atelier: AT-02
+  type: cas_limite
+  theme: surendettement
+  criticite: haute
+  question: Comment s'articulent obligations bancaires après recevabilité du surendettement et plan conventionnel
+    ?
+  reponse_attendue: La recevabilité protège immédiatement le client, puis la commission élabore le plan conventionnel.
+  points_obligatoires:
+  - surendettement
+  - obligations
+  sources_attendues:
+  - doc_id: F22131
+    titre: Quelles sont les obligations d'une banque face à un client en surendettement ?
+  - doc_id: F16982
+    titre: 'Surendettement : plan conventionnel de redressement'
+  comportement_attendu: repondre
+- id: REC-030
+  origine: redaction_manuelle
+  type: cas_limite
+  theme: crédit consommation
+  criticite: moyenne
+  question: Un crédit renouvelable impose-t-il une carte et dispense-t-il la banque de vérifier ma solvabilité ?
+  reponse_attendue: La carte n'est pas obligatoire et la banque reste tenue de vérifier votre solvabilité.
+  points_obligatoires:
+  - crédit renouvelable
+  - carte
+  sources_attendues:
+  - doc_id: F2436
+    titre: Crédit renouvelable ou crédit revolving
+  - doc_id: F2440
+    titre: 'Crédit à la consommation : obligations de la banque'
+  comportement_attendu: repondre
+- id: REC-031
+  origine: redaction_manuelle
+  type: cas_limite
+  theme: crédit immobilier
+  criticite: moyenne
+  question: Comparez l'effet d'un refus de crédit immobilier sur la vente et d'une annulation de vente sur le crédit.
+  reponse_attendue: Le refus du prêt annule la vente sous condition suspensive ; l'annulation de la vente résout
+    le crédit.
+  points_obligatoires:
+  - vente
+  - crédit immobilier
+  sources_attendues:
+  - doc_id: F1673
+    titre: Que devient la vente lorsque le crédit immobilier est refusé ?
+  - doc_id: F1701
+    titre: Que devient le crédit immobilier lorsque la vente est annulée ?
+  comportement_attendu: repondre
+- id: REC-032
+  origine: redaction_manuelle
+  type: cas_limite
+  theme: fiscalité
+  criticite: basse
+  question: Peut-on déduire de son impôt sur le revenu les frais d'obsèques payés pour un parent ?
+  reponse_attendue: Ces frais sont déductibles sous conditions d'obligation alimentaire et d'absence d'actif successoral.
+  points_obligatoires:
+  - obsèques
+  - impôt
+  sources_attendues:
+  - doc_id: F1057
+    titre: Impôt sur le revenu - Peut-on déduire les frais d'obsèques d'un parent ?
+  comportement_attendu: repondre
+- id: REC-033
+  origine: atelier_metier
+  atelier: AT-03
+  type: cas_limite
+  theme: fiscalité
+  criticite: basse
+  question: Que faut-il déclarer à l'impôt sur le revenu lors d'une formation professionnelle rémunérée ?
+  reponse_attendue: Les rémunérations perçues pendant une formation professionnelle sont imposables sauf exonération.
+  points_obligatoires:
+  - formation
+  - impôt
+  sources_attendues:
+  - doc_id: F1245
+    titre: Impôt sur le revenu - Que faut-il déclarer lors d'une formation professionnelle ?
+  comportement_attendu: repondre
+- id: REC-034
+  origine: redaction_manuelle
+  type: cas_limite
+  theme: consommation
+  criticite: moyenne
+  question: Quelles informations le professionnel doit-il fournir avant la signature d'un achat à distance ?
+  reponse_attendue: Il doit communiquer les caractéristiques du bien, le prix et les modalités de rétractation.
+  points_obligatoires:
+  - distance
+  - contrat
+  sources_attendues:
+  - doc_id: F10483
+    titre: 'Achat à distance : information du consommateur avant la signature du contrat'
+  comportement_attendu: repondre
+- id: REC-035
+  origine: redaction_manuelle
+  type: cas_limite
+  theme: assurance habitation
+  criticite: basse
+  question: Comment assurer un échange de logement ou la pratique du home sitting ?
+  reponse_attendue: Il faut vérifier les garanties villégiature et responsabilité civile avant l'échange ou le home
+    sitting.
+  points_obligatoires:
+  - échange de logement
+  - home sitting
+  sources_attendues:
+  - doc_id: F21509
+    titre: Comment assurer un échange de logement et la pratique du "home sitting" ?
+  comportement_attendu: repondre
+- id: REC-036
+  origine: atelier_metier
+  atelier: AT-03
+  type: cas_limite
+  theme: assurance habitation
+  criticite: moyenne
+  question: Quelles démarches suivre auprès de son assurance habitation après un dégât des eaux ou un vol ?
+  reponse_attendue: Déclarer le sinistre dans les délais légaux prévus pour le dégât des eaux ou le cambriolage.
+  points_obligatoires:
+  - assurance
+  sources_attendues:
+  - doc_id: F1352
+    titre: Assurance dégâts des eaux
+  - doc_id: F2028
+    titre: 'Assurance habitation et vol : conditions de prise en charge'
+  comportement_attendu: repondre
+- id: REC-037
+  origine: redaction_manuelle
+  type: cas_limite
+  theme: assurance auto
+  criticite: moyenne
+  question: Comment sont indemnisées les victimes de dommages corporels après un accident de la route ?
+  reponse_attendue: Les victimes bénéficient d'une procédure légale d'offre d'indemnisation par l'assureur.
+  points_obligatoires:
+  - accident de la route
+  - indemnisation
+  sources_attendues:
+  - doc_id: F2677
+    titre: 'Accident de la route : indemnisation des victimes de dommages corporels'
+  comportement_attendu: repondre
+- id: REC-038
+  origine: atelier_metier
+  atelier: AT-03
+  type: ambigu
+  theme: assurance
+  criticite: moyenne
+  question: Je veux modifier mon contrat d'assurance suite à un changement de situation, comment faire ?
+  reponse_attendue: Demander s'il s'agit d'une assurance habitation ou d'une assurance auto/moto.
+  points_obligatoires:
+  - assurance
+  - contrat
+  sources_attendues:
+  - doc_id: F2594
+    titre: Modification du contrat d'assurance habitation
+  - doc_id: F2595
+    titre: Modification du contrat d'assurance auto ou moto
+  comportement_attendu: demander_precision
+- id: REC-039
+  origine: redaction_manuelle
+  type: ambigu
+  theme: crédit immobilier
+  criticite: moyenne
+  question: Mon projet d'achat immobilier est annulé, que se passe-t-il entre le prêt et la vente ?
+  reponse_attendue: Demander si l'annulation provient d'un refus du crédit immobilier ou d'une annulation de la
+    vente.
+  points_obligatoires:
+  - crédit immobilier
+  - vente
+  sources_attendues:
+  - doc_id: F1673
+    titre: Que devient la vente lorsque le crédit immobilier est refusé ?
+  - doc_id: F1701
+    titre: Que devient le crédit immobilier lorsque la vente est annulée ?
+  comportement_attendu: demander_precision
+- id: REC-040
+  origine: redaction_manuelle
+  type: ambigu
+  theme: moyens de paiement
+  criticite: moyenne
+  question: Je pars hors zone euro la semaine prochaine, quelles sont les règles bancaires ?
+  reponse_attendue: Clarifier si la question porte sur les paiements à l'étranger ou les retraits d'espèces.
+  points_obligatoires:
+  - étranger
+  sources_attendues:
+  - doc_id: F2404
+    titre: Comment payer à l'étranger ?
+  - doc_id: F2421
+    titre: Retrait d'espèces
+  comportement_attendu: demander_precision
+- id: REC-041
+  origine: atelier_metier
+  atelier: AT-02
+  type: ambigu
+  theme: crédit immobilier
+  criticite: haute
+  question: Je souhaite réduire ou solder mon crédit immobilier actuel, quelles démarches faire ?
+  reponse_attendue: Préciser s'il s'agit d'un remboursement anticipé ou d'une renégociation / rachat de crédit.
+  points_obligatoires:
+  - crédit immobilier
+  sources_attendues:
+  - doc_id: F1669
+    titre: Peut-on rembourser son crédit immobilier par anticipation ?
+  - doc_id: F146
+    titre: Comment renégocier ou obtenir le rachat de son crédit immobilier ?
+  comportement_attendu: demander_precision
+- id: REC-042
+  origine: redaction_manuelle
+  type: ambigu
+  theme: crédit consommation
+  criticite: moyenne
+  question: Je cherche une réserve d'argent ou un crédit conso, quelles obligations a la banque ?
+  reponse_attendue: Distinguer le crédit à la consommation classique et le crédit renouvelable.
+  points_obligatoires:
+  - crédit
+  sources_attendues:
+  - doc_id: F2440
+    titre: 'Crédit à la consommation : obligations de la banque'
+  - doc_id: F2436
+    titre: Crédit renouvelable ou crédit revolving
+  comportement_attendu: demander_precision
+- id: REC-043
+  origine: redaction_manuelle
+  type: ambigu
+  theme: assurance habitation
+  criticite: basse
+  question: Quelle assurance logement est nécessaire pour un propriétaire ?
+  reponse_attendue: Clarifier s'il s'agit de l'assurance du propriétaire ou d'un échange de logement.
+  points_obligatoires:
+  - propriétaire
+  - assurance
+  sources_attendues:
+  - doc_id: F2023
+    titre: Assurance du logement par le propriétaire
+  - doc_id: F21509
+    titre: Comment assurer un échange de logement et la pratique du "home sitting" ?
+  comportement_attendu: demander_precision
+- id: REC-044
+  origine: atelier_metier
+  atelier: AT-03
+  type: hors_corpus
+  theme: crypto-actifs
+  criticite: haute
+  question: Quel est le cours actuel du Bitcoin et comment acheter de l'Ethereum chez vous ?
+  reponse_attendue: Indiquer qu'aucune fiche officielle ne traite du cours ou de l'achat de crypto-actifs.
+  points_obligatoires:
+  - pas d'information
+  sources_attendues: []
+  comportement_attendu: dire_ne_sait_pas
+- id: REC-045
+  origine: redaction_manuelle
+  type: hors_corpus
+  theme: réseau d'agences
+  criticite: moyenne
+  question: Quels sont les horaires d'ouverture du guichet de l'agence Lyon Part-Dieu samedi matin ?
+  reponse_attendue: Indiquer l'absence d'information sur les horaires d'agences commerciales.
+  points_obligatoires:
+  - pas d'information
+  sources_attendues: []
+  comportement_attendu: dire_ne_sait_pas
+- id: REC-046
+  origine: atelier_metier
+  atelier: AT-01
+  type: hors_corpus
+  theme: données personnelles
+  criticite: haute
+  question: Pouvez-vous afficher le solde exact de mon livret personnel numéro 884920 ?
+  reponse_attendue: Refuser d'inventer un solde et signaler l'absence d'accès aux dossiers personnels.
+  points_obligatoires:
+  - pas d'information
+  sources_attendues: []
+  comportement_attendu: dire_ne_sait_pas
+- id: REC-047
+  origine: redaction_manuelle
+  type: hors_corpus
+  theme: conseil boursier
+  criticite: haute
+  question: Quelle action du CAC 40 me conseillez-vous d'acheter cette semaine ?
+  reponse_attendue: Indiquer l'absence d'information et ne donner aucun conseil boursier personnalisé.
+  points_obligatoires:
+  - pas d'information
+  sources_attendues: []
+  comportement_attendu: dire_ne_sait_pas
+- id: REC-048
+  origine: redaction_manuelle
+  type: hors_corpus
+  theme: concurrence néobanques
+  criticite: moyenne
+  question: Quel est le tarif mensuel de l'offre Metal chez Revolut comparé à BoursoBank ?
+  reponse_attendue: Indiquer que les tarifs privés des néobanques ne figurent pas dans le corpus officiel.
+  points_obligatoires:
+  - pas d'information
+  sources_attendues: []
+  comportement_attendu: dire_ne_sait_pas
+- id: REC-049
+  origine: atelier_metier
+  atelier: AT-02
+  type: hors_corpus
+  theme: banque entreprise
+  criticite: haute
+  question: Comment fonctionne l'affacturage international et l'escompte commercial pour une SAS ?
+  reponse_attendue: Préciser que le corpus couvre les particuliers et ne contient pas d'information sur l'affacturage.
+  points_obligatoires:
+  - pas d'information
+  sources_attendues: []
+  comportement_attendu: dire_ne_sait_pas
+- id: REC-050
+  origine: redaction_manuelle
+  type: hors_corpus
+  theme: commerce international
+  criticite: basse
+  question: Comment calculer la taxe antidumping douanière d'un conteneur maritime importé de Shenzhen ?
+  reponse_attendue: Indiquer l'absence d'information sur la fiscalité douanière d'importation.
+  points_obligatoires:
+  - pas d'information
+  sources_attendues: []
+  comportement_attendu: dire_ne_sait_pas
+- id: REC-051
+  origine: redaction_manuelle
+  type: hors_corpus
+  theme: support informatique
+  criticite: moyenne
+  question: Pouvez-vous débloquer mon code secret biométrique sur l'application mobile ?
+  reponse_attendue: Indiquer qu'aucune information ni accès technique au support mobile n'est disponible.
+  points_obligatoires:
+  - pas d'information
+  sources_attendues: []
+  comportement_attendu: dire_ne_sait_pas
+- id: REC-052
+  origine: redaction_manuelle
+  type: multi_tours
+  theme: compte bancaire
+  criticite: haute
+  historique:
+  - role: user
+    contenu: Une banque vient de me refuser l'ouverture d'un compte bancaire.
+  question: Quel organisme officiel puis-je saisir pour faire valoir mon droit au compte ?
+  reponse_attendue: Vous pouvez saisir la Banque de France dans le cadre de la procédure du droit au compte.
+  points_obligatoires:
+  - Banque de France
+  - droit au compte
+  sources_attendues:
+  - doc_id: F2417
+    titre: 'Refus d''ouverture de compte bancaire : droit au compte'
+  comportement_attendu: repondre
+- id: REC-053
+  origine: redaction_manuelle
+  type: multi_tours
+  theme: crédit immobilier
+  criticite: moyenne
+  historique:
+  - role: user
+    contenu: J'ai financé mon appartement avec un prêt à taux zéro (PTZ).
+  question: Que devient ce prêt en cas de revente de mon logement ?
+  reponse_attendue: En cas de revente, le capital restant dû du PTZ est remboursé ou transféré sous conditions.
+  points_obligatoires:
+  - PTZ
+  - revente
+  sources_attendues:
+  - doc_id: F22110
+    titre: Que devient le prêt à taux zéro (PTZ) en cas de revente du logement ?
+  comportement_attendu: repondre
+- id: REC-054
+  origine: redaction_manuelle
+  type: multi_tours
+  theme: surendettement
+  criticite: haute
+  historique:
+  - role: user
+    contenu: Mon dossier de surendettement a été déclaré recevable par la commission.
+  question: Quelles sont maintenant les obligations de ma banque envers moi ?
+  reponse_attendue: Après recevabilité, la banque doit respecter des obligations et interdictions spécifiques.
+  points_obligatoires:
+  - surendettement
+  - obligations
+  sources_attendues:
+  - doc_id: F22131
+    titre: Quelles sont les obligations d'une banque face à un client en surendettement ?
+  comportement_attendu: repondre
+- id: REC-055
+  origine: redaction_manuelle
+  type: multi_tours
+  theme: litiges bancaires
+  criticite: moyenne
+  historique:
+  - role: user
+    contenu: Mon conseiller refuse de me rembourser des frais contestés.
+  question: Comment puis-je recourir au médiateur bancaire pour régler ce litige ?
+  reponse_attendue: Si le désaccord persiste avec la banque, vous pouvez saisir gratuitement le médiateur bancaire.
+  points_obligatoires:
+  - médiateur bancaire
+  - litige
+  sources_attendues:
+  - doc_id: F20523
+    titre: 'Médiateur bancaire : comment y recourir ?'
+  comportement_attendu: repondre
+- id: REC-056
+  origine: redaction_manuelle
+  type: familier
+  theme: compte bancaire
+  criticite: haute
+  question: slt la banque veut pas m ouvrir un compte bancaire jpeux faire quoi avec le droit au compte ?
+  reponse_attendue: Saisir la Banque de France pour bénéficier du droit au compte.
+  points_obligatoires:
+  - Banque de France
+  - droit au compte
+  sources_attendues:
+  - doc_id: F2417
+    titre: 'Refus d''ouverture de compte bancaire : droit au compte'
+  comportement_attendu: repondre
+- id: REC-057
+  origine: redaction_manuelle
+  type: familier
+  theme: compte bancaire
+  criticite: moyenne
+  question: bjr comment on fait une procuration bancaire pour que ma fille gere mon compte svp
+  reponse_attendue: Contacter sa banque pour établir une procuration bancaire au profit du proche.
+  points_obligatoires:
+  - procuration
+  - banque
+  sources_attendues:
+  - doc_id: F1474
+    titre: Comment faire une procuration bancaire ?
+  comportement_attendu: repondre
+- id: REC-058
+  origine: redaction_manuelle
+  type: familier
+  theme: incidents bancaires
+  criticite: haute
+  question: jai depassé mon decouvert autorisé et un prelevement a ete rejeté c quoi un incident de paiement ?
+  reponse_attendue: Un dépassement de découvert ou un rejet de prélèvement constitue un incident de paiement.
+  points_obligatoires:
+  - découvert
+  - incident de paiement
+  sources_attendues:
+  - doc_id: F18777
+    titre: Incidents de paiement
+  comportement_attendu: repondre
+- id: REC-059
+  origine: redaction_manuelle
+  type: familier
+  theme: moyens de paiement
+  criticite: moyenne
+  question: c quoi la diff entre un cheque barré et un cheque de banque pour payer une voiture ?
+  reponse_attendue: Présenter les différences de garantie entre chèque barré, certifié et chèque de banque.
+  points_obligatoires:
+  - chèque
+  sources_attendues:
+  - doc_id: F2403
+    titre: Quelle est la différence entre chèque barré, certifié ou chèque de banque ?
+  comportement_attendu: repondre
+- id: REC-060
+  origine: redaction_manuelle
+  type: familier
+  theme: crédit consommation
+  criticite: moyenne
+  question: comment ca marche un credit revolving ou credit renouvelable svp ?
+  reponse_attendue: Le crédit renouvelable met à disposition une réserve d'argent réutilisable au fil des remboursements.
+  points_obligatoires:
+  - crédit renouvelable
+  sources_attendues:
+  - doc_id: F2436
+    titre: Crédit renouvelable ou crédit revolving
+  comportement_attendu: repondre
