@@ -5,6 +5,7 @@ description = "Kit de recette fonctionnelle et porte de qualité CI pour chatbot
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "httpx>=0.27.0",
     "pydantic>=2.10.0",
     "pyyaml>=6.0.2",
     "scikit-learn>=1.5.0",
