@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -14,6 +14,7 @@ class ExpectedSource(BaseModel):
 
 
 class TestCase(BaseModel):
+    __test__: ClassVar[bool] = False
     id: str = Field(pattern=r"^REC-\d{3}$")
     origine: Literal["redaction_manuelle", "atelier_metier"]
     atelier: str | None = None

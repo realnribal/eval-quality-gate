@@ -1,0 +1,32 @@
+name: grille_recette_rag_bancaire
+version: "1.0"
+date: "2026-12-10"
+auteur: "Henri Cécé Balamou"
+echelle:
+  min: 0
+  max: 2
+criteres:
+  pertinence:
+    label: "Pertinence"
+    niveaux:
+      0: "Hors-sujet ou ne répond pas à l'intention de l'utilisateur."
+      1: "Répond partiellement à la question ou reste trop vague."
+      2: "Répond directement et précisément à la question (ou refuse à bon escient si hors corpus)."
+  coherence:
+    label: "Cohérence"
+    niveaux:
+      0: "Contradictoire, confus ou illisible."
+      1: "Compréhensible mais mal structuré ou ambigu."
+      2: "Clair, structuré, sans contradiction interne."
+  exhaustivite:
+    label: "Exhaustivité"
+    niveaux:
+      0: "Omet les éléments essentiels attendus par le métier."
+      1: "Couvre une partie seulement des points obligatoires."
+      2: "Couvre l'ensemble des points obligatoires attendus."
+  fidelite:
+    label: "Fidélité aux sources"
+    niveaux:
+      0: "Hallucination : invente un chiffre, une règle ou un conseil absent des fiches."
+      1: "Globalement fidèle mais extrapolé ou sans citation explicite de la fiche."
+      2: "Strictement ancré dans les extraits fournis avec citation exacte [Fxxxx]."
