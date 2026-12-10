@@ -82,14 +82,14 @@ class MockLLMClient:
         if not lines:
             text = "Selon les fiches disponibles, veuillez préciser votre demande."
         elif permissive_mode:
-            snippets = [line.split("]", 1)[1].strip()[:220] for line in lines[:2]]
+            snippets = [line.split("]", 1)[1].strip()[:450] for line in lines[:3]]
             text = " ".join(snippets)
         else:
             formatted = []
-            for line in lines[:2]:
+            for line in lines[:3]:
                 doc_tag, rest = line.split("]", 1)
                 doc_id = doc_tag.lstrip("[").strip()
-                formatted.append(f"{rest.strip()[:220]} [{doc_id}]")
+                formatted.append(f"{rest.strip()[:450]} [{doc_id}]")
             text = " ".join(formatted)
 
         return LLMResponse(

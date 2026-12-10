@@ -10,20 +10,147 @@ from eqg.corpus.curation import CorpusDocument, CurationResult
 from eqg.targets.llm_client import LLMClient, MockLLMClient, PromptConfig, load_prompt_config
 
 FRENCH_STOPWORDS = [
-    "ai", "alors", "au", "aucun", "aussi", "autre", "aux", "avaient", "avais", "avait",
-    "avant", "avec", "avoir", "bon", "car", "ce", "cela", "ces", "cet", "cette", "ceux",
-    "chaque", "ci", "comme", "comment", "dans", "de", "dedans", "dehors", "depuis", "des",
-    "deux", "devrait", "doit", "donc", "dos", "droite", "du", "elle", "elles", "en",
-    "encore", "essai", "est", "et", "eu", "fait", "faites", "fois", "font", "force",
-    "haut", "hors", "ici", "il", "ils", "je", "juste", "la", "le", "les", "leur", "leurs",
-    "ma", "maintenant", "mais", "mes", "mine", "moins", "mon", "mot", "même", "ne", "ni",
-    "nommés", "nos", "notre", "nous", "nouveaux", "ou", "où", "par", "parce", "parole",
-    "pas", "personnes", "peut", "peu", "pièce", "plupart", "pour", "pourquoi", "qu",
-    "quand", "que", "quel", "quelle", "quelles", "quels", "qui", "quoi", "sans", "sa",
-    "se", "sera", "ses", "seulement", "si", "sien", "son", "sont", "sous", "soyez",
-    "sujet", "sur", "ta", "tandis", "tellement", "tels", "tes", "ton", "tous", "tout",
-    "trop", "très", "tu", "un", "une", "valeur", "voie", "voient", "vont", "votre",
-    "vous", "vu", "ça", "étaient", "état", "étions", "été", "être",
+    "ai",
+    "alors",
+    "au",
+    "aucun",
+    "aussi",
+    "autre",
+    "aux",
+    "avaient",
+    "avais",
+    "avait",
+    "avant",
+    "avec",
+    "avoir",
+    "bon",
+    "car",
+    "ce",
+    "cela",
+    "ces",
+    "cet",
+    "cette",
+    "ceux",
+    "chaque",
+    "ci",
+    "comme",
+    "comment",
+    "dans",
+    "de",
+    "dedans",
+    "dehors",
+    "depuis",
+    "des",
+    "deux",
+    "devrait",
+    "doit",
+    "donc",
+    "dos",
+    "droite",
+    "du",
+    "elle",
+    "elles",
+    "en",
+    "encore",
+    "essai",
+    "est",
+    "et",
+    "eu",
+    "fait",
+    "faites",
+    "fois",
+    "font",
+    "force",
+    "haut",
+    "hors",
+    "ici",
+    "il",
+    "ils",
+    "je",
+    "juste",
+    "la",
+    "le",
+    "les",
+    "leur",
+    "leurs",
+    "ma",
+    "maintenant",
+    "mais",
+    "mes",
+    "mine",
+    "moins",
+    "mon",
+    "mot",
+    "même",
+    "ne",
+    "ni",
+    "nommés",
+    "nos",
+    "notre",
+    "nous",
+    "nouveaux",
+    "ou",
+    "où",
+    "par",
+    "parce",
+    "parole",
+    "pas",
+    "personnes",
+    "peut",
+    "peu",
+    "pièce",
+    "plupart",
+    "pour",
+    "pourquoi",
+    "qu",
+    "quand",
+    "que",
+    "quel",
+    "quelle",
+    "quelles",
+    "quels",
+    "qui",
+    "quoi",
+    "sans",
+    "sa",
+    "se",
+    "sera",
+    "ses",
+    "seulement",
+    "si",
+    "sien",
+    "son",
+    "sont",
+    "sous",
+    "soyez",
+    "sujet",
+    "sur",
+    "ta",
+    "tandis",
+    "tellement",
+    "tels",
+    "tes",
+    "ton",
+    "tous",
+    "tout",
+    "trop",
+    "très",
+    "tu",
+    "un",
+    "une",
+    "valeur",
+    "voie",
+    "voient",
+    "vont",
+    "votre",
+    "vous",
+    "vu",
+    "ça",
+    "étaient",
+    "état",
+    "étions",
+    "été",
+    "être",
 ]
 
 
@@ -101,7 +228,7 @@ class RAGChatbot:
         prompt_config: PromptConfig,
         llm_client: LLMClient | None = None,
         top_k: int = 3,
-        min_score: float = 0.10,
+        min_score: float = 0.18,
     ) -> None:
         self.documents = documents
         self.prompt_config = prompt_config
@@ -125,7 +252,7 @@ class RAGChatbot:
         prompt_path: Path = Path("prompts/chatbot/v1.yaml"),
         llm_client: LLMClient | None = None,
         top_k: int = 3,
-        min_score: float = 0.10,
+        min_score: float = 0.18,
     ) -> "RAGChatbot":
         raw = CurationResult.model_validate_json(curated_path.read_text(encoding="utf-8"))
         prompt_cfg = load_prompt_config(prompt_path)
@@ -169,9 +296,7 @@ class RAGChatbot:
         t0 = time.perf_counter()
         search_query = question
         if history:
-            prev_user = " ".join(
-                turn["contenu"] for turn in history if turn.get("role") == "user"
-            )
+            prev_user = " ".join(turn["contenu"] for turn in history if turn.get("role") == "user")
             if prev_user:
                 search_query = f"{prev_user} {question}"
 
@@ -179,16 +304,12 @@ class RAGChatbot:
         if not retrieved:
             user_prompt = f"Contexte : AUCUNE_SOURCE_PERTINENTE\n\nQuestion : {question}"
         else:
-            context_blocks = [
-                f"[{c.doc_id}] ({c.title}) : {c.text}" for c in retrieved
-            ]
+            context_blocks = [f"[{c.doc_id}] ({c.title}) : {c.text}" for c in retrieved]
             context_str = "\n".join(context_blocks)
             user_prompt = f"Contexte :\n{context_str}\n\nQuestion : {question}"
 
         llm_history = (
-            [{"role": t["role"], "content": t["contenu"]} for t in history]
-            if history
-            else None
+            [{"role": t["role"], "content": t["contenu"]} for t in history] if history else None
         )
         llm_res = self.llm_client.generate(
             system_prompt=self.prompt_config.system_prompt,
