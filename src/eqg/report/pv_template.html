@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>PV de Recette IA — eval-quality-gate</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; max-width: 980px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.5; }
+    h1, h2 { color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    .badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 6px; font-weight: 700; color: #fff; font-size: 1.1rem; }
+    .GO { background: #15803d; }
+    .GO_WITH_RESERVES { background: #b45309; }
+    .NO_GO { background: #b91c1c; }
+    .meta { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.6rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .st-OK { color: #15803d; font-weight: 700; }
+    .st-WARNING { color: #b45309; font-weight: 700; }
+    .st-FAIL { color: #b91c1c; font-weight: 700; }
+    @media print { body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Procès-Verbal de Recette Fonctionnelle IA (RAG)</h1>
+  <p><strong>Executive Summary (EN):</strong> Automated RAG acceptance report on {{ report.total_cases }} hand-written banking test cases. Release decision: <strong>{{ report.decision.verdict }}</strong> (hallucination rate: {{ (report.hallucination_rate * 100) | round(1) }}%, latency P95: {{ report.latency_p95_ms }} ms).</p>
+
+  <div class="meta">
+    <strong>Décision de mise en production :</strong>
+    <span class="badge {{ report.decision.verdict }}">{{ report.decision.label_fr }}</span><br/>
+    <strong>Date (UTC) :</strong> {{ report.run_timestamp }} | <strong>Mode :</strong> {{ report.mode }}<br/>
+    <strong>Modèle chatbot :</strong> {{ report.chat_model }} | <strong>Modèle juge :</strong> {{ report.judge_model }}<br/>
+    <strong>Prompt :</strong> v{{ report.prompt_version }} (<code>{{ report.prompt_path }}</code>)<br/>
+    <strong>Jeu de tests :</strong> v{{ report.dataset_version }} — SHA-256 : <code>{{ report.dataset_sha256[:16] }}...</code><br/>
+    <strong>Exploitation :</strong> Latence P50 = {{ report.latency_p50_ms }} ms | P95 = {{ report.latency_p95_ms }} ms | Taux d'hallucination = {{ (report.hallucination_rate * 100) | round(1) }} %
+  </div>
+
+  {% if report.decision.reasons %}
+  <h2>Motifs bloquants (NO-GO)</h2>
+  <ul>{% for r in report.decision.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  {% if report.decision.reserves %}
+  <h2>Réserves non bloquantes</h2>
+  <ul>{% for r in report.decision.reserves %}<li>{{ r }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h2>Résultats par indicateur qualité</h2>
+  <table>
+    <thead>
+      <tr><th>Indicateur</th><th>Candidat</th><th>Seuil</th><th>Baseline</th><th>Écart</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+      {% for c in report.comparisons %}
+      <tr>
+        <td>{{ c.label }}</td>
+        <td>{{ (c.candidate_value * 100) | round(1) }} %</td>
+        <td>{{ (c.threshold * 100) | round(1) }} %</td>
+        <td>{% if c.baseline_value is not none %}{{ (c.baseline_value * 100) | round(1) }} %{% else %}—{% endif %}</td>
+        <td>{% if c.delta_vs_baseline is not none %}{{ "%+.1f"|format(c.delta_vs_baseline * 100) }} pts{% else %}—{% endif %}</td>
+        <td class="st-{{ c.status }}">{{ c.status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Anomalies détectées ({{ report.anomalies | length }})</h2>
+  {% if report.anomalies %}
+  <table>
+    <thead>
+      <tr><th>Cas</th><th>Type</th><th>Question</th><th>Fidélité / Exhaustivité</th><th>Commentaire</th></tr>
+    </thead>
+    <tbody>
+      {% for a in report.anomalies[:15] %}
+      <tr>
+        <td><code>{{ a.case_id }}</code></td>
+        <td>{{ a.type }}</td>
+        <td>{{ a.question }}</td>
+        <td>{{ a.rubric.fidelite }}/2 · {{ a.rubric.exhaustivite }}/2</td>
+        <td>{{ a.rubric.commentaire }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Aucune anomalie critique (fidélité = 0 ou exhaustivité = 0) détectée sur cette campagne.</p>
+  {% endif %}
+</body>
+</html>

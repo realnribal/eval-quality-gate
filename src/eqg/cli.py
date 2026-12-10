@@ -1,0 +1,59 @@
+import argparse
+import sys
+from pathlib import Path
+
+from eqg.datasets.squash_export import export_to_squash_csv
+from eqg.gate.runner import CampaignReport, run_evaluation_campaign
+from eqg.report.build_pv import write_pv_html
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="eqg", description="eval-quality-gate CLI")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_eval = sub.add_parser("evaluate", help="Exécuter une campagne de recette RAG")
+    p_eval.add_argument("--prompt", type=Path, default=Path("prompts/chatbot/v1.yaml"))
+    p_eval.add_argument("--baseline", type=Path, default=None)
+    p_eval.add_argument("--mode", choices=["mock", "hf"], default="mock")
+    p_eval.add_argument("--max-cases", type=int, default=None)
+    p_eval.add_argument("--out-json", type=Path, default=Path("reports/candidate.json"))
+    p_eval.add_argument("--out-html", type=Path, default=Path("reports/pv/index.html"))
+    p_eval.add_argument("--fail-on-nogo", action="store_true")
+
+    p_sq = sub.add_parser("export-squash", help="Exporter les 60 cas au format Squash TM CSV")
+    p_sq.add_argument("--out", type=Path, default=Path("reports/squash_recette_v1.csv"))
+
+    p_rep = sub.add_parser("report", help="Régénérer le PV HTML depuis un JSON existant")
+    p_rep.add_argument("--in-json", type=Path, required=True)
+    p_rep.add_argument("--out-html", type=Path, default=Path("reports/pv/index.html"))
+
+    args = parser.parse_args(argv)
+
+    if args.command == "export-squash":
+        out = export_to_squash_csv(output_csv=args.out)
+        print(f"Export Squash TM généré : {out}")
+        return 0
+
+    if args.command == "report":
+        rep = CampaignReport.model_validate_json(args.in_json.read_text(encoding="utf-8"))
+        out = write_pv_html(rep, args.out_html)
+        print(f"PV HTML généré : {out} ({rep.decision.label_fr})")
+        return 0
+
+    report = run_evaluation_campaign(
+        prompt_path=args.prompt,
+        baseline_path=args.baseline,
+        mode=args.mode,
+        max_cases=args.max_cases,
+    )
+    args.out_json.parent.mkdir(parents=True, exist_ok=True)
+    args.out_json.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+    write_pv_html(report, args.out_html)
+    print(f"Décision : {report.decision.label_fr} | JSON : {args.out_json} | PV : {args.out_html}")
+    if args.fail_on_nogo and report.decision.verdict == "NO_GO":
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
