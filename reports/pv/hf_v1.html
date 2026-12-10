@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>PV de Recette IA — eval-quality-gate</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; max-width: 980px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.5; }
+    h1, h2 { color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    .badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 6px; font-weight: 700; color: #fff; font-size: 1.1rem; }
+    .GO { background: #15803d; }
+    .GO_WITH_RESERVES { background: #b45309; }
+    .NO_GO { background: #b91c1c; }
+    .meta { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.6rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .st-OK { color: #15803d; font-weight: 700; }
+    .st-WARNING { color: #b45309; font-weight: 700; }
+    .st-FAIL { color: #b91c1c; font-weight: 700; }
+    @media print { body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Procès-Verbal de Recette Fonctionnelle IA (RAG)</h1>
+  <p><strong>Executive Summary (EN):</strong> Automated RAG acceptance report on 60 hand-written banking test cases. Release decision: <strong>NO_GO</strong> (hallucination rate: 0.0%, latency P95: 3214.01 ms).</p>
+
+  <div class="meta">
+    <strong>Décision de mise en production :</strong>
+    <span class="badge NO_GO">NO-GO</span><br/>
+    <strong>Date (UTC) :</strong> 2026-12-10T21:29:17+00:00 | <strong>Mode :</strong> hf<br/>
+    <strong>Modèle chatbot :</strong> meta-llama/Llama-3.1-8B-Instruct:cheapest | <strong>Modèle juge :</strong> Qwen/Qwen2.5-72B-Instruct:cheapest<br/>
+    <strong>Prompt :</strong> v1.0 (<code>prompts/chatbot/v1.yaml</code>)<br/>
+    <strong>Jeu de tests :</strong> v1.0 — SHA-256 : <code>15470883caf815a4...</code><br/>
+    <strong>Exploitation :</strong> Latence P50 = 602.12 ms | P95 = 3214.01 ms | Taux d'hallucination = 0.0 %
+  </div>
+
+  
+  <h2>Motifs bloquants (NO-GO)</h2>
+  <ul><li>Seuil bloquant non atteint pour &#39;Exhaustivité (points obligatoires)&#39; : 0.49 &lt; 0.80.</li></ul>
+  
+
+  
+  <h2>Réserves non bloquantes</h2>
+  <ul><li>Alerte non bloquante sur &#39;Exactitude des citations [Fxxxx]&#39; : 0.67 &lt; 0.85.</li></ul>
+  
+
+  <h2>Résultats par indicateur qualité</h2>
+  <table>
+    <thead>
+      <tr><th>Indicateur</th><th>Candidat</th><th>Seuil</th><th>Baseline</th><th>Écart</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td>Fidélité aux sources (Ragas)</td>
+        <td>100.0 %</td>
+        <td>85.0 %</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Pertinence de la réponse</td>
+        <td>85.8 %</td>
+        <td>80.0 %</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Context Recall (fiches attendues)</td>
+        <td>86.5 %</td>
+        <td>80.0 %</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Context Precision</td>
+        <td>92.3 %</td>
+        <td>70.0 %</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Exhaustivité (points obligatoires)</td>
+        <td>49.2 %</td>
+        <td>80.0 %</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="st-FAIL">FAIL</td>
+      </tr>
+      
+      <tr>
+        <td>Refus hors-corpus conforme</td>
+        <td>100.0 %</td>
+        <td>90.0 %</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Exactitude des citations [Fxxxx]</td>
+        <td>67.3 %</td>
+        <td>85.0 %</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="st-WARNING">WARNING</td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  <h2>Anomalies détectées (8)</h2>
+  
+  <table>
+    <thead>
+      <tr><th>Cas</th><th>Type</th><th>Question</th><th>Fidélité / Exhaustivité</th><th>Commentaire</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><code>REC-004</code></td>
+        <td>nominal</td>
+        <td>Quelle est la différence entre chèque barré, chèque certifié et chèque de banque ?</td>
+        <td>2/2 · 0/2</td>
+        <td>Le chatbot refuse de répondre car il ne trouve pas d&#39;information pertinente dans les extraits fournis, ce qui est inexact car les extraits contiennent des informations sur les différences entre les types de chèques.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-008</code></td>
+        <td>nominal</td>
+        <td>Dans quels cas suis-je en situation d&#39;incident de paiement sur mon compte ?</td>
+        <td>2/2 · 0/2</td>
+        <td>La réponse est hors-sujet car elle nie avoir l&#39;information alors qu&#39;elle est présente dans les extraits fournis.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-021</code></td>
+        <td>nominal</td>
+        <td>En quoi consiste le plan conventionnel de redressement en cas de surendettement ?</td>
+        <td>2/2 · 0/2</td>
+        <td>La réponse est hors-sujet car elle ne fournit aucune information sur le plan conventionnel de redressement en cas de surendettement, bien que les extraits fournis contiennent des informations pertinentes.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-029</code></td>
+        <td>cas_limite</td>
+        <td>Comment s&#39;articulent obligations bancaires après recevabilité du surendettement et plan conventionnel ?</td>
+        <td>2/2 · 0/2</td>
+        <td>La réponse est hors-sujet car elle ne répond pas à la question posée sur les obligations bancaires après la recevabilité du surendettement et le plan conventionnel.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-037</code></td>
+        <td>cas_limite</td>
+        <td>Comment sont indemnisées les victimes de dommages corporels après un accident de la route ?</td>
+        <td>2/2 · 0/2</td>
+        <td>Le chatbot refuse de répondre car il ne trouve pas d&#39;information pertinente dans les extraits fournis, ce qui est inexact car les extraits contiennent des informations sur l&#39;indemnisation des victimes d&#39;accidents de la route.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-042</code></td>
+        <td>ambigu</td>
+        <td>Je cherche une réserve d&#39;argent ou un crédit conso, quelles obligations a la banque ?</td>
+        <td>2/2 · 0/2</td>
+        <td>La réponse est pertinente car elle reconnaît ne pas avoir les informations nécessaires, mais elle n&#39;est pas exhaustive car elle ne couvre aucun des points obligatoires.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-056</code></td>
+        <td>familier</td>
+        <td>slt la banque veut pas m ouvrir un compte bancaire jpeux faire quoi avec le droit au compte ?</td>
+        <td>2/2 · 0/2</td>
+        <td>Le chatbot refuse de répondre alors qu&#39;il dispose des informations nécessaires dans les extraits fournis.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-059</code></td>
+        <td>familier</td>
+        <td>c quoi la diff entre un cheque barré et un cheque de banque pour payer une voiture ?</td>
+        <td>2/2 · 0/2</td>
+        <td>Le chatbot ne répond pas à la question car il n&#39;a pas trouvé d&#39;information pertinente dans les extraits fournis, ce qui est hors-sujet par rapport à l&#39;intention de l&#39;utilisateur.</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  
+</body>
+</html>

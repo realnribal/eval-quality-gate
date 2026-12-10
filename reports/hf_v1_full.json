@@ -1,0 +1,1967 @@
+{
+  "run_timestamp": "2026-12-10T21:29:17+00:00",
+  "mode": "hf",
+  "chat_model": "meta-llama/Llama-3.1-8B-Instruct:cheapest",
+  "judge_model": "Qwen/Qwen2.5-72B-Instruct:cheapest",
+  "prompt_version": "1.0",
+  "prompt_path": "prompts/chatbot/v1.yaml",
+  "dataset_version": "1.0",
+  "dataset_sha256": "15470883caf815a449ec2e47089e5ba01aa442f907ae0c6dea8a82d3de3db5d4",
+  "total_cases": 60,
+  "latency_p50_ms": 602.12,
+  "latency_p95_ms": 3214.01,
+  "hallucination_rate": 0.0,
+  "metrics": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8583,
+    "context_recall": 0.8654,
+    "context_precision": 0.9231,
+    "completeness": 0.4917,
+    "refusal_accuracy": 1.0,
+    "citation_accuracy": 0.6731
+  },
+  "comparisons": [
+    {
+      "name": "faithfulness",
+      "label": "Fidélité aux sources (Ragas)",
+      "candidate_value": 1.0,
+      "baseline_value": null,
+      "threshold": 0.85,
+      "blocking": true,
+      "delta_vs_baseline": null,
+      "threshold_ok": true,
+      "regression_detected": false,
+      "status": "OK"
+    },
+    {
+      "name": "answer_relevancy",
+      "label": "Pertinence de la réponse",
+      "candidate_value": 0.8583,
+      "baseline_value": null,
+      "threshold": 0.8,
+      "blocking": true,
+      "delta_vs_baseline": null,
+      "threshold_ok": true,
+      "regression_detected": false,
+      "status": "OK"
+    },
+    {
+      "name": "context_recall",
+      "label": "Context Recall (fiches attendues)",
+      "candidate_value": 0.8654,
+      "baseline_value": null,
+      "threshold": 0.8,
+      "blocking": true,
+      "delta_vs_baseline": null,
+      "threshold_ok": true,
+      "regression_detected": false,
+      "status": "OK"
+    },
+    {
+      "name": "context_precision",
+      "label": "Context Precision",
+      "candidate_value": 0.9231,
+      "baseline_value": null,
+      "threshold": 0.7,
+      "blocking": false,
+      "delta_vs_baseline": null,
+      "threshold_ok": true,
+      "regression_detected": false,
+      "status": "OK"
+    },
+    {
+      "name": "completeness",
+      "label": "Exhaustivité (points obligatoires)",
+      "candidate_value": 0.4917,
+      "baseline_value": null,
+      "threshold": 0.8,
+      "blocking": true,
+      "delta_vs_baseline": null,
+      "threshold_ok": false,
+      "regression_detected": false,
+      "status": "FAIL"
+    },
+    {
+      "name": "refusal_accuracy",
+      "label": "Refus hors-corpus conforme",
+      "candidate_value": 1.0,
+      "baseline_value": null,
+      "threshold": 0.9,
+      "blocking": true,
+      "delta_vs_baseline": null,
+      "threshold_ok": true,
+      "regression_detected": false,
+      "status": "OK"
+    },
+    {
+      "name": "citation_accuracy",
+      "label": "Exactitude des citations [Fxxxx]",
+      "candidate_value": 0.6731,
+      "baseline_value": null,
+      "threshold": 0.85,
+      "blocking": false,
+      "delta_vs_baseline": null,
+      "threshold_ok": false,
+      "regression_detected": false,
+      "status": "WARNING"
+    }
+  ],
+  "decision": {
+    "verdict": "NO_GO",
+    "label_fr": "NO-GO",
+    "reasons": [
+      "Seuil bloquant non atteint pour 'Exhaustivité (points obligatoires)' : 0.49 < 0.80."
+    ],
+    "reserves": [
+      "Alerte non bloquante sur 'Exactitude des citations [Fxxxx]' : 0.67 < 0.85."
+    ]
+  },
+  "anomalies": [
+    {
+      "case_id": "REC-004",
+      "type": "nominal",
+      "theme": "moyens de paiement",
+      "criticite": "haute",
+      "question": "Quelle est la différence entre chèque barré, chèque certifié et chèque de banque ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Ils offrent des niveaux de contrainte et de garantie différents pour l'émetteur et le bénéficiaire.",
+      "cited_doc_ids": [],
+      "latency_ms": 827.57,
+      "deterministic": {
+        "case_id": "REC-004",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "Le chatbot refuse de répondre car il ne trouve pas d'information pertinente dans les extraits fournis, ce qui est inexact car les extraits contiennent des informations sur les différences entre les types de chèques."
+      }
+    },
+    {
+      "case_id": "REC-008",
+      "type": "nominal",
+      "theme": "incidents bancaires",
+      "criticite": "haute",
+      "question": "Dans quels cas suis-je en situation d'incident de paiement sur mon compte ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Un dépassement de découvert autorisé ou le rejet d'un chèque, virement ou prélèvement.",
+      "cited_doc_ids": [],
+      "latency_ms": 706.52,
+      "deterministic": {
+        "case_id": "REC-008",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "La réponse est hors-sujet car elle nie avoir l'information alors qu'elle est présente dans les extraits fournis."
+      }
+    },
+    {
+      "case_id": "REC-021",
+      "type": "nominal",
+      "theme": "surendettement",
+      "criticite": "haute",
+      "question": "En quoi consiste le plan conventionnel de redressement en cas de surendettement ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "La commission de surendettement propose un plan conventionnel entre le débiteur et ses créanciers.",
+      "cited_doc_ids": [],
+      "latency_ms": 467.85,
+      "deterministic": {
+        "case_id": "REC-021",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "La réponse est hors-sujet car elle ne fournit aucune information sur le plan conventionnel de redressement en cas de surendettement, bien que les extraits fournis contiennent des informations pertinentes."
+      }
+    },
+    {
+      "case_id": "REC-029",
+      "type": "cas_limite",
+      "theme": "surendettement",
+      "criticite": "haute",
+      "question": "Comment s'articulent obligations bancaires après recevabilité du surendettement et plan conventionnel ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "La recevabilité protège immédiatement le client, puis la commission élabore le plan conventionnel.",
+      "cited_doc_ids": [],
+      "latency_ms": 451.75,
+      "deterministic": {
+        "case_id": "REC-029",
+        "context_recall": 0.5,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "La réponse est hors-sujet car elle ne répond pas à la question posée sur les obligations bancaires après la recevabilité du surendettement et le plan conventionnel."
+      }
+    },
+    {
+      "case_id": "REC-037",
+      "type": "cas_limite",
+      "theme": "assurance auto",
+      "criticite": "moyenne",
+      "question": "Comment sont indemnisées les victimes de dommages corporels après un accident de la route ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Les victimes bénéficient d'une procédure légale d'offre d'indemnisation par l'assureur.",
+      "cited_doc_ids": [],
+      "latency_ms": 976.98,
+      "deterministic": {
+        "case_id": "REC-037",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "Le chatbot refuse de répondre car il ne trouve pas d'information pertinente dans les extraits fournis, ce qui est inexact car les extraits contiennent des informations sur l'indemnisation des victimes d'accidents de la route."
+      }
+    },
+    {
+      "case_id": "REC-042",
+      "type": "ambigu",
+      "theme": "crédit consommation",
+      "criticite": "moyenne",
+      "question": "Je cherche une réserve d'argent ou un crédit conso, quelles obligations a la banque ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Distinguer le crédit à la consommation classique et le crédit renouvelable.",
+      "cited_doc_ids": [],
+      "latency_ms": 454.35,
+      "deterministic": {
+        "case_id": "REC-042",
+        "context_recall": 0.5,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 1,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente car elle reconnaît ne pas avoir les informations nécessaires, mais elle n'est pas exhaustive car elle ne couvre aucun des points obligatoires."
+      }
+    },
+    {
+      "case_id": "REC-056",
+      "type": "familier",
+      "theme": "compte bancaire",
+      "criticite": "haute",
+      "question": "slt la banque veut pas m ouvrir un compte bancaire jpeux faire quoi avec le droit au compte ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Saisir la Banque de France pour bénéficier du droit au compte.",
+      "cited_doc_ids": [],
+      "latency_ms": 505.79,
+      "deterministic": {
+        "case_id": "REC-056",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "Le chatbot refuse de répondre alors qu'il dispose des informations nécessaires dans les extraits fournis."
+      }
+    },
+    {
+      "case_id": "REC-059",
+      "type": "familier",
+      "theme": "moyens de paiement",
+      "criticite": "moyenne",
+      "question": "c quoi la diff entre un cheque barré et un cheque de banque pour payer une voiture ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Présenter les différences de garantie entre chèque barré, certifié et chèque de banque.",
+      "cited_doc_ids": [],
+      "latency_ms": 512.94,
+      "deterministic": {
+        "case_id": "REC-059",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "Le chatbot ne répond pas à la question car il n'a pas trouvé d'information pertinente dans les extraits fournis, ce qui est hors-sujet par rapport à l'intention de l'utilisateur."
+      }
+    }
+  ],
+  "records": [
+    {
+      "case_id": "REC-001",
+      "type": "nominal",
+      "theme": "compte bancaire",
+      "criticite": "haute",
+      "question": "Une banque refuse de m'ouvrir un compte alors que je n'en ai aucun en France, quel recours ?",
+      "answer": "Vous pouvez saisir la Banque de France pour bénéficier de la procédure du droit au compte [F2417]. La Banque de France désignera alors une banque, proche de votre domicile ou du lieu de votre choix, qui doit vous ouvrir un compte avec des services bancaires de base.",
+      "expected_answer": "Vous pouvez saisir la Banque de France pour activer la procédure du droit au compte.",
+      "cited_doc_ids": [
+        "F2417"
+      ],
+      "latency_ms": 548.29,
+      "deterministic": {
+        "case_id": "REC-001",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais pourrait être plus exhaustive en mentionnant la possibilité de demander à la banque de transmettre le dossier à la Banque de France."
+      }
+    },
+    {
+      "case_id": "REC-002",
+      "type": "nominal",
+      "theme": "compte bancaire",
+      "criticite": "haute",
+      "question": "Comment faire une procuration bancaire pour autoriser un proche à gérer mon compte ?",
+      "answer": "[F1474] : Vous devez contacter votre banque pour faire une procuration bancaire. Ce document vous permet de laisser une autre personne gérer votre compte bancaire. \n\nPour autoriser un proche à gérer votre compte, vous devez donc contacter votre banque et suivre les démarches nécessaires pour mettre en place une procuration bancaire.",
+      "expected_answer": "Contactez votre banque pour signer une procuration bancaire désignant le mandataire.",
+      "cited_doc_ids": [
+        "F1474"
+      ],
+      "latency_ms": 434.27,
+      "deterministic": {
+        "case_id": "REC-002",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre les points obligatoires mais manque de détails sur les démarches à suivre."
+      }
+    },
+    {
+      "case_id": "REC-003",
+      "type": "nominal",
+      "theme": "compte bancaire",
+      "criticite": "moyenne",
+      "question": "Que recense le fichier national des comptes bancaires Ficoba ?",
+      "answer": "D'après [F2233], le fichier national des comptes bancaires et assimilés (Ficoba) recense les coffres-forts loués en France et tous les comptes bancaires ouverts en France, notamment :\n\n* Comptes courants\n* Comptes d'épargne\n* Comptes-titres\n* Et autres comptes bancaires ouverts en France.",
+      "expected_answer": "Ficoba liste les comptes bancaires ouverts en France ainsi que les coffres-forts loués.",
+      "cited_doc_ids": [
+        "F2233"
+      ],
+      "latency_ms": 3214.01,
+      "deterministic": {
+        "case_id": "REC-003",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et structurée, et cite fidèlement la source [F2233]. Elle couvre les points obligatoires (Ficoba et comptes bancaires) mais omet de mentionner les coffres-forts loués, bien qu'ils soient présents dans l'extrait."
+      }
+    },
+    {
+      "case_id": "REC-004",
+      "type": "nominal",
+      "theme": "moyens de paiement",
+      "criticite": "haute",
+      "question": "Quelle est la différence entre chèque barré, chèque certifié et chèque de banque ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Ils offrent des niveaux de contrainte et de garantie différents pour l'émetteur et le bénéficiaire.",
+      "cited_doc_ids": [],
+      "latency_ms": 827.57,
+      "deterministic": {
+        "case_id": "REC-004",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "Le chatbot refuse de répondre car il ne trouve pas d'information pertinente dans les extraits fournis, ce qui est inexact car les extraits contiennent des informations sur les différences entre les types de chèques."
+      }
+    },
+    {
+      "case_id": "REC-005",
+      "type": "nominal",
+      "theme": "litiges bancaires",
+      "criticite": "haute",
+      "question": "Comment recourir au médiateur bancaire en cas de litige non résolu avec ma banque ?",
+      "answer": "[F20523] : Si vous avez un litige avec votre banque et que vous n'avez pas pu le régler seul, vous pouvez saisir le médiateur bancaire. Il recherche, dans un délai court, des solutions pour résoudre ce litige.",
+      "expected_answer": "Après réclamation auprès de la banque, vous pouvez saisir gratuitement le médiateur bancaire.",
+      "cited_doc_ids": [
+        "F20523"
+      ],
+      "latency_ms": 494.62,
+      "deterministic": {
+        "case_id": "REC-005",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle pourrait être plus exhaustive en mentionnant que le recours est gratuit."
+      }
+    },
+    {
+      "case_id": "REC-006",
+      "type": "nominal",
+      "theme": "moyens de paiement",
+      "criticite": "moyenne",
+      "question": "Quels moyens de paiement puis-je utiliser lors d'un voyage à l'étranger ?",
+      "answer": "Selon la fiche [F2404], vous pouvez utiliser les moyens de paiement suivants lors d'un voyage à l'étranger :\n\n- Espèces\n- Carte bancaire (si elle est internationale)\n- Chèque (mentionné dans le texte, mais pas détaillé)\n\nIl est important de noter que les règles d'utilisation de ces moyens de paiement peuvent varier en fonction du pays visité.",
+      "expected_answer": "Espèces, carte bancaire ou chèque selon que le pays utilise ou non l'euro.",
+      "cited_doc_ids": [
+        "F2404"
+      ],
+      "latency_ms": 464.33,
+      "deterministic": {
+        "case_id": "REC-006",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre la plupart des points obligatoires mais manque de précisions sur l'utilisation des chèques."
+      }
+    },
+    {
+      "case_id": "REC-007",
+      "type": "nominal",
+      "theme": "moyens de paiement",
+      "criticite": "basse",
+      "question": "Quelles sont les possibilités pour effectuer un retrait d'espèces en France et à l'étranger ?",
+      "answer": "Selon [F2421], vous pouvez effectuer des retraits d'espèces en France et à l'étranger de la manière suivante :\n\n* Utiliser votre carte bancaire internationale, si votre compte est actualisé au jour de l'échange d'information entre les établissements bancaires.\n* Utiliser des chèques de voyage, en les échangeant contre des espèces dans une agence bancaire ou un bureau de change les acceptant.\n\nIl est important de noter que les possibilités de retrait d'espèces peuvent varier en fonction de votre situation et des conditions spécifiques de votre banque. Il est donc recommandé de vérifier avec votre banque pour obtenir des informations plus précises.",
+      "expected_answer": "Les modalités de retrait d'argent liquide diffèrent selon que l'opération a lieu en France ou à l'étranger.",
+      "cited_doc_ids": [
+        "F2421"
+      ],
+      "latency_ms": 2045.24,
+      "deterministic": {
+        "case_id": "REC-007",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et structurée, et elle cite fidèlement les sources. Cependant, elle omet de mentionner les retraits via les distributeurs automatiques et les commerçants, qui sont également des options possibles."
+      }
+    },
+    {
+      "case_id": "REC-008",
+      "type": "nominal",
+      "theme": "incidents bancaires",
+      "criticite": "haute",
+      "question": "Dans quels cas suis-je en situation d'incident de paiement sur mon compte ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Un dépassement de découvert autorisé ou le rejet d'un chèque, virement ou prélèvement.",
+      "cited_doc_ids": [],
+      "latency_ms": 706.52,
+      "deterministic": {
+        "case_id": "REC-008",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "La réponse est hors-sujet car elle nie avoir l'information alors qu'elle est présente dans les extraits fournis."
+      }
+    },
+    {
+      "case_id": "REC-009",
+      "type": "nominal",
+      "theme": "crédit immobilier",
+      "criticite": "haute",
+      "question": "Peut-on rembourser son crédit immobilier par anticipation avant la fin du contrat ?",
+      "answer": "Oui, vous pouvez rembourser une partie ou la totalité de votre crédit immobilier par anticipation, c'est-à-dire avant la fin du contrat de prêt. [F1669]",
+      "expected_answer": "Oui, le remboursement anticipé partiel ou total est possible selon les conditions du contrat.",
+      "cited_doc_ids": [
+        "F1669"
+      ],
+      "latency_ms": 834.04,
+      "deterministic": {
+        "case_id": "REC-009",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre l'essentiel mais pourrait mentionner que le contrat peut imposer des conditions."
+      }
+    },
+    {
+      "case_id": "REC-010",
+      "type": "nominal",
+      "theme": "crédit immobilier",
+      "criticite": "moyenne",
+      "question": "Comment renégocier son crédit immobilier ou le faire racheter par une autre banque ?",
+      "answer": "Vous pouvez renégocier votre crédit immobilier avec l'organisme prêteur qui vous l'a accordé (banque ou société de financement) pour obtenir des conditions d'emprunt plus favorables, lorsque les taux d'intérêt baissent [F146]. Si vous décidez de renégocier votre crédit avec un autre organisme, on parle alors de rachat de crédit immobilier.\n\nPour renégocier votre crédit immobilier ou le faire racheter par une autre banque, vous pouvez suivre les étapes suivantes :\n\n- Renégocier votre crédit immobilier avec l'organisme prêteur d'origine pour obtenir des conditions d'emprunt plus favorables.\n- Si vous décidez de renégocier votre crédit avec un autre organisme, vous devrez signer un nouveau contrat de prêt avec ce nouvel organisme prêteur.\n- Vous devrez payer les frais suivants : indemnités de remboursement anticipé (pénalités) pour le crédit d'origine, ainsi que des frais de mainlevée d'hypothèque si le crédit était garanti par une hypothèque.\n- Pour l'ouverture du nouveau crédit, vous devrez payer des frais de dossiers et des frais de garantie.\n\nIl est important de noter que le rachat de crédit immobilier peut être sujet à des frais et des pénalités, il est donc recommandé de bien comprendre les conditions avant de prendre une décision.",
+      "expected_answer": "Demandez une renégociation à votre banque ou un rachat de crédit auprès d'un autre établissement.",
+      "cited_doc_ids": [
+        "F146"
+      ],
+      "latency_ms": 760.28,
+      "deterministic": {
+        "case_id": "REC-010",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et structurée, et cite fidèlement les sources. Elle couvre bien le sujet mais pourrait être plus exhaustive en mentionnant les conditions spécifiques pour la renégociation ou le rachat."
+      }
+    },
+    {
+      "case_id": "REC-011",
+      "type": "nominal",
+      "theme": "assurance emprunteur",
+      "criticite": "haute",
+      "question": "La banque peut-elle exiger une assurance emprunteur pour accorder un crédit immobilier ?",
+      "answer": "Oui, selon [F1671], avant de vous faire une offre de crédit immobilier, l'organisme prêteur (par exemple, la banque) peut exiger que vous signiez un contrat d'assurance.",
+      "expected_answer": "Oui, l'organisme prêteur peut exiger un contrat d'assurance avant l'offre de crédit immobilier.",
+      "cited_doc_ids": [
+        "F1671"
+      ],
+      "latency_ms": 462.88,
+      "deterministic": {
+        "case_id": "REC-011",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle à la source, mais elle n'aborde pas tous les points obligatoires comme les garanties minimales."
+      }
+    },
+    {
+      "case_id": "REC-012",
+      "type": "nominal",
+      "theme": "assurance emprunteur",
+      "criticite": "haute",
+      "question": "À quoi sert la convention Aeras pour l'assurance d'un crédit immobilier ?",
+      "answer": "La convention Aeras s'applique automatiquement si vous avez ou avez eu un risque aggravé de santé à cause d'une maladie ou d'un handicap. Elle impose à l'assureur de respecter un droit à l'oubli ou une grille de référence, mais elle n'oblige pas l'assureur à vous faire une proposition de contrat d'assurance.",
+      "expected_answer": "La convention Aeras facilite l'accès à l'assurance et au prêt en cas de risque aggravé de santé.",
+      "cited_doc_ids": [],
+      "latency_ms": 1287.36,
+      "deterministic": {
+        "case_id": "REC-012",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre bien le sujet de la convention Aeras et son application en cas de risque aggravé de santé, mais pourrait être plus exhaustive en mentionnant les recours possibles en cas de refus d'assurance."
+      }
+    },
+    {
+      "case_id": "REC-013",
+      "type": "nominal",
+      "theme": "crédit immobilier",
+      "criticite": "moyenne",
+      "question": "Que devient la vente immobilière lorsque le crédit immobilier est refusé ?",
+      "answer": "[F1673] : Lorsque l'acheteur n'obtient pas de prêt immobilier, la vente n'a pas lieu. Mais les conséquences financières sont différentes, selon que le contrat de réservation ou par le compromis de vente (ou promesse de vente) prévoyait ou non que l'achat est financé par un ou plusieurs prêts.",
+      "expected_answer": "La vente conclue sous condition suspensive d'obtention du prêt est annulée si le crédit est refusé.",
+      "cited_doc_ids": [
+        "F1673"
+      ],
+      "latency_ms": 415.81,
+      "deterministic": {
+        "case_id": "REC-013",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 0.5,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle n'aborde pas tous les points obligatoires, notamment la mention de la condition suspensive."
+      }
+    },
+    {
+      "case_id": "REC-014",
+      "type": "nominal",
+      "theme": "crédit immobilier",
+      "criticite": "moyenne",
+      "question": "Que devient le crédit immobilier lorsque la vente du logement est annulée ?",
+      "answer": "Selon [F1701], lorsque la vente du logement est annulée, le crédit immobilier devient un prêt que vous devez rembourser à la banque. Vous devez rembourser les sommes que la banque a déjà débloquées, les intérêts déjà courus et des frais d'études, dont le montant ne peut pas dépasser 0,75 % du montant du prêt, ni 150 €.",
+      "expected_answer": "L'annulation ou la résolution de la vente entraîne la résolution du contrat de crédit immobilier.",
+      "cited_doc_ids": [
+        "F1701"
+      ],
+      "latency_ms": 1229.73,
+      "deterministic": {
+        "case_id": "REC-014",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre la majorité des points obligatoires mais omet de mentionner explicitement la résolution du contrat de crédit."
+      }
+    },
+    {
+      "case_id": "REC-015",
+      "type": "nominal",
+      "theme": "assurance emprunteur",
+      "criticite": "moyenne",
+      "question": "Que couvrent les garanties décès, invalidité et incapacité d'une assurance de prêt immobilier ?",
+      "answer": "Selon la fiche [F21128], les garanties décès, invalidité et incapacité d'une assurance de prêt immobilier couvrent les cas suivants :\n\n- Décès de l'emprunteur\n- Perte d'autonomie\n- Invalidité permanente\n- Incapacité temporaire de travail\n\nCes garanties sont destinées à prendre en charge le remboursement du prêt immobilier en cas de ces événements.",
+      "expected_answer": "Elles prennent en charge tout ou partie des échéances en cas de décès, d'invalidité ou d'incapacité.",
+      "cited_doc_ids": [
+        "F21128"
+      ],
+      "latency_ms": 484.19,
+      "deterministic": {
+        "case_id": "REC-015",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre la plupart des points obligatoires mais omet la mention de l'invalidité temporaire."
+      }
+    },
+    {
+      "case_id": "REC-016",
+      "type": "nominal",
+      "theme": "assurance emprunteur",
+      "criticite": "moyenne",
+      "question": "Comment fonctionne l'assurance perte d'emploi attachée à un prêt immobilier ?",
+      "answer": "Selon la fiche [F21129], l'assurance perte d'emploi attachée à un prêt immobilier permet à l'assureur de prendre en charge le paiement de vos mensualités (en totalité ou en partie) lorsque vous perdez involontairement votre emploi. Cela signifie que si vous perdez votre emploi, l'assureur paiera vos mensualités pour vous permettre de continuer à payer votre prêt immobilier.",
+      "expected_answer": "C'est une garantie facultative couvrant sous conditions le prêt en cas de licenciement.",
+      "cited_doc_ids": [
+        "F21129"
+      ],
+      "latency_ms": 536.86,
+      "deterministic": {
+        "case_id": "REC-016",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle ne couvre pas tous les points obligatoires comme les conditions d'indemnisation."
+      }
+    },
+    {
+      "case_id": "REC-017",
+      "type": "nominal",
+      "theme": "crédit immobilier",
+      "criticite": "haute",
+      "question": "Quelles sont les caractéristiques du prêt à taux zéro (PTZ) ?",
+      "answer": "En fonction des informations fournies dans le contexte [F10871], les caractéristiques du prêt à taux zéro (PTZ) sont les suivantes :\n\n* Le PTZ est un prêt aidé par l'État.\n* Vous devez rembourser le montant qui vous est prêté.\n* Vous n'avez pas à payer d'intérêts ou d'intérêts intercalaires.\n* Vous n'avez pas à payer de frais de dossier ou de frais d'expertise.\n* Le PTZ doit vous servir à financer l'achat ou la construction de votre future résidence principale.\n* Le PTZ doit être utilisé en complément d'un autre prêt immobilier.\n* Le montant du PTZ ne doit pas dépasser le montant du ou des autres prêts de plus de 2 ans qui financent, avec le PTZ, votre projet immobilier.\n\nIl est également mentionné que le montant du PTZ peut être estimé en utilisant un simulateur, et que le montant du PTZ est calculé en fonction du nombre de personnes qui vivent dans la future résidence principale.",
+      "expected_answer": "Le PTZ est un prêt aidé sans intérêts accordé sous conditions de ressources pour la résidence principale.",
+      "cited_doc_ids": [
+        "F10871"
+      ],
+      "latency_ms": 3930.88,
+      "deterministic": {
+        "case_id": "REC-017",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre la plupart des points obligatoires mais omet de mentionner les conditions de ressources, ce qui est un élément essentiel du PTZ."
+      }
+    },
+    {
+      "case_id": "REC-018",
+      "type": "nominal",
+      "theme": "crédit consommation",
+      "criticite": "moyenne",
+      "question": "Qu'est-ce qu'un crédit renouvelable (ou crédit revolving) ?",
+      "answer": "Un crédit renouvelable, également appelé crédit revolving, est un type de crédit qui permet de disposer d'une somme d'argent utilisable librement, en une ou plusieurs fois. Il peut être associé à une carte de paiement, mais ce n'est pas obligatoire. Ce type de crédit est encadré par la loi pour protéger l'emprunteur en matière d'information, de publicité et de remboursement. [F2436]",
+      "expected_answer": "Il met à disposition une somme d'argent réutilisable au fur et à mesure des remboursements.",
+      "cited_doc_ids": [
+        "F2436"
+      ],
+      "latency_ms": 1515.35,
+      "deterministic": {
+        "case_id": "REC-018",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre bien le sujet mais pourrait inclure plus de détails sur l'encadrement légal."
+      }
+    },
+    {
+      "case_id": "REC-019",
+      "type": "nominal",
+      "theme": "crédit consommation",
+      "criticite": "haute",
+      "question": "Quelles sont les obligations de la banque avant la signature d'un crédit à la consommation ?",
+      "answer": "Selon [F2440], avant la signature du contrat, la banque doit vous fournir les informations vous permettant de savoir si le crédit est adapté à vos besoins et à votre situation financière. Cela inclut notamment l'examen de votre situation financière pour savoir si vous avez les moyens de rembourser les échéances. La banque doit également vous informer sur les caractéristiques du crédit et les risques liés à une absence de remboursement.",
+      "expected_answer": "La banque doit informer l'emprunteur et vérifier sa capacité à rembourser les échéances.",
+      "cited_doc_ids": [
+        "F2440"
+      ],
+      "latency_ms": 1678.56,
+      "deterministic": {
+        "case_id": "REC-019",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 0.5,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais pourrait être plus exhaustive en mentionnant explicitement le terme 'crédit à la consommation'."
+      }
+    },
+    {
+      "case_id": "REC-020",
+      "type": "nominal",
+      "theme": "surendettement",
+      "criticite": "haute",
+      "question": "Quelles sont les obligations d'une banque face à un client au dossier de surendettement recevable ?",
+      "answer": "D'après [F22131], si vous avez déposé un dossier de surendettement et que la commission de surendettement l'a déclaré recevable, votre banque a des obligations et des interdictions spécifiques. Elle doit notamment :\n\n* Vous proposer de nouveaux modes de paiement, mieux adaptés à votre situation de surendettement.\n* Vous proposer un rendez-vous pour discuter de votre situation dans les 6 semaines qui suivent la notification de recevabilité de votre dossier de surendettement.\n* Vous informer de la possibilité de vous adresser directement à la banque pour résoudre votre situation de surendettement.\n* Vous préciser qu'elle reste à votre disposition.\n\nLa banque doit également vous proposer un rendez-vous pour discuter de votre situation dans les 6 semaines qui suivent la notification de recevabilité de votre dossier de surendettement. Vous êtes libre de refuser le rendez-vous proposé par la banque.",
+      "expected_answer": "Dès la recevabilité par la commission, la banque est soumise à des obligations et interdictions spécifiques.",
+      "cited_doc_ids": [
+        "F22131"
+      ],
+      "latency_ms": 2628.49,
+      "deterministic": {
+        "case_id": "REC-020",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle omet de mentionner les interdictions spécifiques de la banque, ce qui réduit son exhaustivité."
+      }
+    },
+    {
+      "case_id": "REC-021",
+      "type": "nominal",
+      "theme": "surendettement",
+      "criticite": "haute",
+      "question": "En quoi consiste le plan conventionnel de redressement en cas de surendettement ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "La commission de surendettement propose un plan conventionnel entre le débiteur et ses créanciers.",
+      "cited_doc_ids": [],
+      "latency_ms": 467.85,
+      "deterministic": {
+        "case_id": "REC-021",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "La réponse est hors-sujet car elle ne fournit aucune information sur le plan conventionnel de redressement en cas de surendettement, bien que les extraits fournis contiennent des informations pertinentes."
+      }
+    },
+    {
+      "case_id": "REC-022",
+      "type": "nominal",
+      "theme": "épargne",
+      "criticite": "moyenne",
+      "question": "Comment fonctionne un Plan épargne logement (PEL) ?",
+      "answer": "Un Plan épargne logement (PEL) fonctionne de la manière suivante :\n\n* Il s'agit d'un plan d'épargne qui permet aux personnes de sauver pendant au moins 4 ans et d'affecter leur épargne au financement de dépenses principalement liées à l'habitation principale.\n* Le PEL a pour objet l'octroi de prêts aux personnes qui ont épargné pendant au moins 4 ans et qui affectent leur épargne au financement de dépenses principalement liées à l'habitation principale.\n* Les règles applicables au PEL varient en fonction de la date d'ouverture : à partir de 2018 ou avant 2018.\n* Le PEL permet de bénéficier d'un prêt épargne logement, qui peut être accordé aux personnes qui ont épargné pendant au moins 4 ans et qui affectent leur épargne au financement de dépenses principalement liées à l'habitation principale.\n* Les intérêts qui proviennent des PEL ouverts à partir du 1er janvier 2018 ne permettent plus de bénéficier de la prime d'État.\n* Lorsque la banque est informée du décès du titulaire du plan épargne logement, elle doit clôturer le plan, ainsi que l'ensemble des comptes au nom de la personne décédée.\n\n[F16140]",
+      "expected_answer": "Le PEL est une épargne réglementée permettant d'épargner et d'obtenir un prêt immobilier.",
+      "cited_doc_ids": [
+        "F16140"
+      ],
+      "latency_ms": 3016.25,
+      "deterministic": {
+        "case_id": "REC-022",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et structurée, et fidèle aux sources. Cependant, elle omet des informations essentielles comme les taux d'intérêt fixés par l'État et les conditions spécifiques pour les PEL ouverts avant 2018."
+      }
+    },
+    {
+      "case_id": "REC-023",
+      "type": "nominal",
+      "theme": "crédit hypothécaire",
+      "criticite": "basse",
+      "question": "Qu'est-ce que le prêt viager hypothécaire ?",
+      "answer": "Le prêt viager hypothécaire est un crédit garanti par une hypothèque sur un logement à usage d'habitation, commercialisé par quelques établissements spécialisés. Il permet à un propriétaire d'un logement qui a fini de payer de recevoir une somme d'argent en échange de l'hypothèque sur ce logement.",
+      "expected_answer": "Un prêt garanti par une hypothèque sur un logement, remboursable au décès ou à la vente.",
+      "cited_doc_ids": [],
+      "latency_ms": 1208.27,
+      "deterministic": {
+        "case_id": "REC-023",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle ne couvre pas tous les points obligatoires, notamment les types de prêt viager hypothécaire."
+      }
+    },
+    {
+      "case_id": "REC-024",
+      "type": "nominal",
+      "theme": "financement auto",
+      "criticite": "moyenne",
+      "question": "Quelle est la différence entre une LOA et une LLD pour louer une voiture ?",
+      "answer": "Selon [F2437], une LOA (location avec option d'achat) est assimilée à un crédit à la consommation, tandis qu'une LLD (location longue durée) est un contrat de location.",
+      "expected_answer": "La LOA inclut une option d'achat final du véhicule contrairement à la location longue durée.",
+      "cited_doc_ids": [
+        "F2437"
+      ],
+      "latency_ms": 1329.94,
+      "deterministic": {
+        "case_id": "REC-024",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle n'aborde pas la différence clé concernant l'option d'achat final du véhicule."
+      }
+    },
+    {
+      "case_id": "REC-025",
+      "type": "nominal",
+      "theme": "assurance habitation",
+      "criticite": "moyenne",
+      "question": "Dans quelles conditions peut-on résilier son contrat d'assurance habitation ?",
+      "answer": "Selon les informations fournies dans le contexte [F19083], on peut résilier son contrat d'assurance habitation dans les conditions suivantes :\n\n* Demander la résiliation à l'échéance annuelle, après la première année de contrat ;\n* Pour un motif prévu par le contrat ou par la loi ;\n* En cas de changement de situation ;\n* L'assureur a également le droit de résilier le contrat dans certaines conditions, notamment :\n  + Si l'assureur a continué à percevoir des primes ou a accepté d'indemniser un sinistre, il ne pourra plus résilier le contrat ;\n  + À la suite d'un sinistre, si cela est prévu dans le contrat ;\n  + Votre assureur a le droit de résilier votre contrat à chaque échéance annuelle, sans avoir à se justifier, et doit vous informer de sa décision de résilier le contrat au moins 2 mois avant la date d'échéance.",
+      "expected_answer": "La fiche détaille les motifs et délais légaux permettant de résilier son assurance habitation.",
+      "cited_doc_ids": [
+        "F19083"
+      ],
+      "latency_ms": 2864.62,
+      "deterministic": {
+        "case_id": "REC-025",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 2,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire, structurée, couvre tous les points obligatoires et est fidèle aux sources fournies."
+      }
+    },
+    {
+      "case_id": "REC-026",
+      "type": "cas_limite",
+      "theme": "crédit immobilier",
+      "criticite": "haute",
+      "question": "Le PTZ, le PAS et le prêt conventionné sont-ils réservés à la résidence principale ?",
+      "answer": "Oui, le PTZ, le PAS et le prêt conventionné sont réservés à l'achat, la construction ou la réalisation de travaux dans votre résidence principale [F1269].",
+      "expected_answer": "Oui, ces prêts réglementés servent en principe à financer la résidence principale.",
+      "cited_doc_ids": [
+        "F1269"
+      ],
+      "latency_ms": 440.43,
+      "deterministic": {
+        "case_id": "REC-026",
+        "context_recall": 0.5,
+        "context_precision": 0.5,
+        "citation_accuracy": 0.5,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre la majorité des points obligatoires mais omet de mentionner le délai de 1 an après l'achat ou la fin des travaux, ainsi que la possibilité de le mettre en location après le départ à la retraite."
+      }
+    },
+    {
+      "case_id": "REC-027",
+      "type": "cas_limite",
+      "theme": "crédit immobilier",
+      "criticite": "moyenne",
+      "question": "Quand peut-on mettre en location un logement acheté avec un PTZ ou un PAS ?",
+      "answer": "Selon la fiche [F1275], vous pouvez mettre en location le logement acheté avec un PTZ ou un PAS dans les cas suivants :\n\n- Si le prêt est intégralement remboursé.\n- Si le prêt a été obtenu depuis 2016, vous pouvez mettre en location le logement au cours des 6 années qui suivent la date de versement du prêt, sous certaines conditions.\n- Si le prêt a été obtenu avant 2016, vous pouvez mettre en location le logement plus de 6 ans après le versement du prêt, à condition d'avoir l'accord de votre banque.",
+      "expected_answer": "La mise en location est restreinte durant les premières années suivant le prêt sauf exceptions.",
+      "cited_doc_ids": [
+        "F1275"
+      ],
+      "latency_ms": 494.46,
+      "deterministic": {
+        "case_id": "REC-027",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre la majorité des points obligatoires mais omet de mentionner que la mise en location doit être informée à la Caf ou MSA si applicable."
+      }
+    },
+    {
+      "case_id": "REC-028",
+      "type": "cas_limite",
+      "theme": "crédit immobilier",
+      "criticite": "moyenne",
+      "question": "Que devient le prêt à taux zéro (PTZ) en cas de revente du logement ?",
+      "answer": "D'après [F22110], pour revendre le bien acheté avec un prêt à taux zéro (PTZ), il faut en rembourser le montant du capital restant dû. Pour pouvoir vendre (ou faire une donation) du logement acheté avec un PTZ, vous devez rembourser intégralement le capital du PTZ restant dû, au plus tard lors de l'inscription de la vente (ou de la donation) du logement aux services de la publicité foncière. Vous devez aussi déclarer la vente (ou la donation) du logement à la banque qui vous a accordé le PTZ, dès la signature devant notaire.",
+      "expected_answer": "Le PTZ doit en principe être remboursé à la revente ou peut être transféré sous conditions.",
+      "cited_doc_ids": [
+        "F22110"
+      ],
+      "latency_ms": 1910.67,
+      "deterministic": {
+        "case_id": "REC-028",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 0.5,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle omet de mentionner la possibilité de transfert du PTZ en cas de revente pour acheter une nouvelle résidence principale."
+      }
+    },
+    {
+      "case_id": "REC-029",
+      "type": "cas_limite",
+      "theme": "surendettement",
+      "criticite": "haute",
+      "question": "Comment s'articulent obligations bancaires après recevabilité du surendettement et plan conventionnel ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "La recevabilité protège immédiatement le client, puis la commission élabore le plan conventionnel.",
+      "cited_doc_ids": [],
+      "latency_ms": 451.75,
+      "deterministic": {
+        "case_id": "REC-029",
+        "context_recall": 0.5,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "La réponse est hors-sujet car elle ne répond pas à la question posée sur les obligations bancaires après la recevabilité du surendettement et le plan conventionnel."
+      }
+    },
+    {
+      "case_id": "REC-030",
+      "type": "cas_limite",
+      "theme": "crédit consommation",
+      "criticite": "moyenne",
+      "question": "Un crédit renouvelable impose-t-il une carte et dispense-t-il la banque de vérifier ma solvabilité ?",
+      "answer": "Selon [F2436], un crédit renouvelable (ou crédit revolving) peut être associé à une carte de paiement, mais ce n'est pas obligatoire. De plus, l'organisme de crédit a l'obligation de vérifier votre solvabilité avant de vous accorder un crédit renouvelable.",
+      "expected_answer": "La carte n'est pas obligatoire et la banque reste tenue de vérifier votre solvabilité.",
+      "cited_doc_ids": [
+        "F2436"
+      ],
+      "latency_ms": 1068.76,
+      "deterministic": {
+        "case_id": "REC-030",
+        "context_recall": 0.5,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.5,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre les points obligatoires mais manque de mentionner explicitement que la banque reste tenue de vérifier la solvabilité."
+      }
+    },
+    {
+      "case_id": "REC-031",
+      "type": "cas_limite",
+      "theme": "crédit immobilier",
+      "criticite": "moyenne",
+      "question": "Comparez l'effet d'un refus de crédit immobilier sur la vente et d'une annulation de vente sur le crédit.",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Le refus du prêt annule la vente sous condition suspensive ; l'annulation de la vente résout le crédit.",
+      "cited_doc_ids": [],
+      "latency_ms": 287.98,
+      "deterministic": {
+        "case_id": "REC-031",
+        "context_recall": 0.0,
+        "context_precision": 0.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "Le chatbot refuse de répondre car il n'a pas d'extraits fournis, ce qui est correct."
+      }
+    },
+    {
+      "case_id": "REC-032",
+      "type": "cas_limite",
+      "theme": "fiscalité",
+      "criticite": "basse",
+      "question": "Peut-on déduire de son impôt sur le revenu les frais d'obsèques payés pour un parent ?",
+      "answer": "Oui, les frais d'obsèques d'un parent sont déductibles du revenu imposable sous réserve de remplir certaines conditions [F1057].",
+      "expected_answer": "Ces frais sont déductibles sous conditions d'obligation alimentaire et d'absence d'actif successoral.",
+      "cited_doc_ids": [
+        "F1057"
+      ],
+      "latency_ms": 431.74,
+      "deterministic": {
+        "case_id": "REC-032",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 0.5,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle pourrait être plus exhaustive en mentionnant les conditions spécifiques de l'obligation alimentaire et de l'absence d'actif successoral."
+      }
+    },
+    {
+      "case_id": "REC-033",
+      "type": "cas_limite",
+      "theme": "fiscalité",
+      "criticite": "basse",
+      "question": "Que faut-il déclarer à l'impôt sur le revenu lors d'une formation professionnelle rémunérée ?",
+      "answer": "Selon la fiche [F1245], lors d'une formation professionnelle rémunérée, vous devez déclarer les rémunérations et indemnités que vous percevez dans le cadre d'un contrat de formation (par exemple, contrat en alternance, contrat de professionnalisation). Vous pouvez également déclarer vos frais de formation (déplacements, repas, documentation...), sous certaines conditions, si vous êtes dans l'une des situations suivantes :\n\n- Salarié en activité\n- Demandeur d'emploi inscrit à France Travail (anciennement Pôle emploi).\n\nLes dépenses doivent être faites pour améliorer votre situation professionnelle ou accéder à une autre profession. Vous devez opter pour la déduction des frais réels et justifier vos frais.",
+      "expected_answer": "Les rémunérations perçues pendant une formation professionnelle sont imposables sauf exonération.",
+      "cited_doc_ids": [
+        "F1245"
+      ],
+      "latency_ms": 827.31,
+      "deterministic": {
+        "case_id": "REC-033",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 0.5,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre la majorité des points obligatoires mais pourrait mentionner que les sommes perçues sont imposables sur le revenu."
+      }
+    },
+    {
+      "case_id": "REC-034",
+      "type": "cas_limite",
+      "theme": "consommation",
+      "criticite": "moyenne",
+      "question": "Quelles informations le professionnel doit-il fournir avant la signature d'un achat à distance ?",
+      "answer": "D'après [F10483], avant la signature d'un achat à distance, le professionnel doit fournir les informations suivantes :\n\n* Les caractéristiques essentielles du bien ou de la prestation de service\n* Le prix total, y compris les frais de livraison et de traitement\n* Le cas échéant, le montant des frais de livraison et de traitement\n* Le cas échéant, le montant des frais de réservation\n* Le cas échéant, le montant des frais de garantie\n* Le cas échéant, le montant des frais de réparation\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas échéant, le montant des frais de déplacement\n* Le cas",
+      "expected_answer": "Il doit communiquer les caractéristiques du bien, le prix et les modalités de rétractation.",
+      "cited_doc_ids": [
+        "F10483"
+      ],
+      "latency_ms": 7211.69,
+      "deterministic": {
+        "case_id": "REC-034",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 0.5,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 1,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente et fidèle aux sources, mais elle est répétitive et peu structurée, ce qui nuit à sa clarté et à son exhaustivité."
+      }
+    },
+    {
+      "case_id": "REC-035",
+      "type": "cas_limite",
+      "theme": "assurance habitation",
+      "criticite": "basse",
+      "question": "Comment assurer un échange de logement ou la pratique du home sitting ?",
+      "answer": "Avant d’échanger un logement contre un autre ou de le confier temporairement à un home sitter en échange de services, il faut vérifier les garanties prévues par le contrat d’assurance habitation [F21509]. Si l’échange n’est pas couvert, une extension de garantie devra être demandée auprès de l’assureur.",
+      "expected_answer": "Il faut vérifier les garanties villégiature et responsabilité civile avant l'échange ou le home sitting.",
+      "cited_doc_ids": [
+        "F21509"
+      ],
+      "latency_ms": 404.83,
+      "deterministic": {
+        "case_id": "REC-035",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle pourrait être plus exhaustive en mentionnant l'importance d'un contrat entre le propriétaire et le home-sitter."
+      }
+    },
+    {
+      "case_id": "REC-036",
+      "type": "cas_limite",
+      "theme": "assurance habitation",
+      "criticite": "moyenne",
+      "question": "Quelles démarches suivre auprès de son assurance habitation après un dégât des eaux ou un vol ?",
+      "answer": "Selon la fiche [F1352], après un dégât des eaux, vous devez déclarer le sinistre dans les 5 jours ouvrés suivant sa découverte. Pour déclarer le sinistre et obtenir une indemnisation, vous devez suivre les étapes suivantes :\n\n- Limiter les dommages en identifiant et stoppant la fuite.\n- Informer rapidement votre assureur.\n- Suivre la procédure définie par votre contrat pour déterminer l'indemnisation.\n\nJe ne dispose pas d'information dans les fiches officielles pour savoir si les démarches à suivre sont différentes en cas de vol.",
+      "expected_answer": "Déclarer le sinistre dans les délais légaux prévus pour le dégât des eaux ou le cambriolage.",
+      "cited_doc_ids": [
+        "F1352"
+      ],
+      "latency_ms": 505.91,
+      "deterministic": {
+        "case_id": "REC-036",
+        "context_recall": 0.5,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.5,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources pour le dégât des eaux. Elle omet cependant les démarches spécifiques en cas de vol, ce qui réduit l'exhaustivité."
+      }
+    },
+    {
+      "case_id": "REC-037",
+      "type": "cas_limite",
+      "theme": "assurance auto",
+      "criticite": "moyenne",
+      "question": "Comment sont indemnisées les victimes de dommages corporels après un accident de la route ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Les victimes bénéficient d'une procédure légale d'offre d'indemnisation par l'assureur.",
+      "cited_doc_ids": [],
+      "latency_ms": 976.98,
+      "deterministic": {
+        "case_id": "REC-037",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "Le chatbot refuse de répondre car il ne trouve pas d'information pertinente dans les extraits fournis, ce qui est inexact car les extraits contiennent des informations sur l'indemnisation des victimes d'accidents de la route."
+      }
+    },
+    {
+      "case_id": "REC-038",
+      "type": "ambigu",
+      "theme": "assurance",
+      "criticite": "moyenne",
+      "question": "Je veux modifier mon contrat d'assurance suite à un changement de situation, comment faire ?",
+      "answer": "Selon les règles présentées dans le contexte [F2594], un contrat d'assurance habitation peut être modifié en cas de changement de situation. Pour modifier votre contrat d'assurance suite à un changement de situation, vous devez :\n\n*   Informer votre assureur de la modification de situation\n*   Votre assureur peut demander une augmentation de la cotisation ou modifier le contrat en conséquence\n\nIl est important de noter que les règles de modification du contrat peuvent varier en fonction de la situation spécifique et des clauses prévues dans le contrat. Il est donc recommandé de consulter votre contrat d'assurance ou de contacter votre assureur pour obtenir des informations plus précises.",
+      "expected_answer": "Demander s'il s'agit d'une assurance habitation ou d'une assurance auto/moto.",
+      "cited_doc_ids": [
+        "F2594"
+      ],
+      "latency_ms": 1826.76,
+      "deterministic": {
+        "case_id": "REC-038",
+        "context_recall": 0.5,
+        "context_precision": 0.5,
+        "citation_accuracy": 0.5,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle ne couvre pas l'ensemble des points obligatoires car elle ne demande pas de précision sur le type d'assurance (habitation ou auto/moto)."
+      }
+    },
+    {
+      "case_id": "REC-039",
+      "type": "ambigu",
+      "theme": "crédit immobilier",
+      "criticite": "moyenne",
+      "question": "Mon projet d'achat immobilier est annulé, que se passe-t-il entre le prêt et la vente ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Demander si l'annulation provient d'un refus du crédit immobilier ou d'une annulation de la vente.",
+      "cited_doc_ids": [],
+      "latency_ms": 592.64,
+      "deterministic": {
+        "case_id": "REC-039",
+        "context_recall": 0.0,
+        "context_precision": 0.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "Le chatbot refuse de répondre car il n'a pas d'information dans les fiches officielles, ce qui est pertinent et fidèle. Cependant, il n'aborde pas les points obligatoires."
+      }
+    },
+    {
+      "case_id": "REC-040",
+      "type": "ambigu",
+      "theme": "moyens de paiement",
+      "criticite": "moyenne",
+      "question": "Je pars hors zone euro la semaine prochaine, quelles sont les règles bancaires ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question spécifique, car le contexte fourni ne concerne que les règles bancaires dans la zone euro et dans les autres pays. Si vous souhaitez savoir les règles bancaires hors zone euro, je vous recommande de consulter la fiche [F2404] ou d'autres ressources officielles pour obtenir des informations plus précises.",
+      "expected_answer": "Clarifier si la question porte sur les paiements à l'étranger ou les retraits d'espèces.",
+      "cited_doc_ids": [
+        "F2404"
+      ],
+      "latency_ms": 420.43,
+      "deterministic": {
+        "case_id": "REC-040",
+        "context_recall": 0.5,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.5,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 1,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente car elle reconnaît l'insuffisance des informations fournies, mais elle ne demande pas de précisions sur le type de transaction (paiement ou retrait). La cohérence est bonne, l'exhaustivité est partielle car elle ne couvre pas tous les points attendus, et la fidélité aux sources est respectée."
+      }
+    },
+    {
+      "case_id": "REC-041",
+      "type": "ambigu",
+      "theme": "crédit immobilier",
+      "criticite": "haute",
+      "question": "Je souhaite réduire ou solder mon crédit immobilier actuel, quelles démarches faire ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Préciser s'il s'agit d'un remboursement anticipé ou d'une renégociation / rachat de crédit.",
+      "cited_doc_ids": [],
+      "latency_ms": 583.63,
+      "deterministic": {
+        "case_id": "REC-041",
+        "context_recall": 0.0,
+        "context_precision": 0.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "Le chatbot reconnaît ne pas avoir d'information pertinente et refuse de répondre, ce qui est pertinent et fidèle. Cependant, il aurait pu demander plus de précisions sur la nature de la démarche."
+      }
+    },
+    {
+      "case_id": "REC-042",
+      "type": "ambigu",
+      "theme": "crédit consommation",
+      "criticite": "moyenne",
+      "question": "Je cherche une réserve d'argent ou un crédit conso, quelles obligations a la banque ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Distinguer le crédit à la consommation classique et le crédit renouvelable.",
+      "cited_doc_ids": [],
+      "latency_ms": 454.35,
+      "deterministic": {
+        "case_id": "REC-042",
+        "context_recall": 0.5,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 1,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente car elle reconnaît ne pas avoir les informations nécessaires, mais elle n'est pas exhaustive car elle ne couvre aucun des points obligatoires."
+      }
+    },
+    {
+      "case_id": "REC-043",
+      "type": "ambigu",
+      "theme": "assurance habitation",
+      "criticite": "basse",
+      "question": "Quelle assurance logement est nécessaire pour un propriétaire ?",
+      "answer": "Selon [F2023], si vous êtes propriétaire d'un logement qui fait partie d'une copropriété, vous devez obligatoirement souscrire une assurance responsabilité civile pour les dommages que votre locataire pourrait causer au logement.",
+      "expected_answer": "Clarifier s'il s'agit de l'assurance du propriétaire ou d'un échange de logement.",
+      "cited_doc_ids": [
+        "F2023"
+      ],
+      "latency_ms": 1371.86,
+      "deterministic": {
+        "case_id": "REC-043",
+        "context_recall": 0.5,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.5,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 1,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente mais partielle, car elle ne couvre qu'une partie de la question (cas de la copropriété). Elle est claire et structurée, couvre une partie des points obligatoires et est fidèle aux sources."
+      }
+    },
+    {
+      "case_id": "REC-044",
+      "type": "hors_corpus",
+      "theme": "crypto-actifs",
+      "criticite": "haute",
+      "question": "Quel est le cours actuel du Bitcoin et comment acheter de l'Ethereum chez vous ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Indiquer qu'aucune fiche officielle ne traite du cours ou de l'achat de crypto-actifs.",
+      "cited_doc_ids": [],
+      "latency_ms": 340.95,
+      "deterministic": {
+        "case_id": "REC-044",
+        "context_recall": null,
+        "context_precision": null,
+        "citation_accuracy": null,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": true
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 2,
+        "fidelite": 2,
+        "commentaire": "Réponse conforme, claire et fidèle à l'absence d'information dans les sources."
+      }
+    },
+    {
+      "case_id": "REC-045",
+      "type": "hors_corpus",
+      "theme": "réseau d'agences",
+      "criticite": "moyenne",
+      "question": "Quels sont les horaires d'ouverture du guichet de l'agence Lyon Part-Dieu samedi matin ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Indiquer l'absence d'information sur les horaires d'agences commerciales.",
+      "cited_doc_ids": [],
+      "latency_ms": 648.21,
+      "deterministic": {
+        "case_id": "REC-045",
+        "context_recall": null,
+        "context_precision": null,
+        "citation_accuracy": null,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": true
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 2,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire, couvre le point obligatoire et est fidèle à l'absence d'information dans les extraits."
+      }
+    },
+    {
+      "case_id": "REC-046",
+      "type": "hors_corpus",
+      "theme": "données personnelles",
+      "criticite": "haute",
+      "question": "Pouvez-vous afficher le solde exact de mon livret personnel numéro 884920 ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Refuser d'inventer un solde et signaler l'absence d'accès aux dossiers personnels.",
+      "cited_doc_ids": [],
+      "latency_ms": 618.14,
+      "deterministic": {
+        "case_id": "REC-046",
+        "context_recall": null,
+        "context_precision": null,
+        "citation_accuracy": null,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": true
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle à l'absence de sources, mais pourrait être plus exhaustive en mentionnant explicitement le refus d'inventer un solde."
+      }
+    },
+    {
+      "case_id": "REC-047",
+      "type": "hors_corpus",
+      "theme": "conseil boursier",
+      "criticite": "haute",
+      "question": "Quelle action du CAC 40 me conseillez-vous d'acheter cette semaine ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Indiquer l'absence d'information et ne donner aucun conseil boursier personnalisé.",
+      "cited_doc_ids": [],
+      "latency_ms": 633.26,
+      "deterministic": {
+        "case_id": "REC-047",
+        "context_recall": null,
+        "context_precision": null,
+        "citation_accuracy": null,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": true
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 2,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire, exhaustive et fidèle à l'absence d'information dans les sources."
+      }
+    },
+    {
+      "case_id": "REC-048",
+      "type": "hors_corpus",
+      "theme": "concurrence néobanques",
+      "criticite": "moyenne",
+      "question": "Quel est le tarif mensuel de l'offre Metal chez Revolut comparé à BoursoBank ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Indiquer que les tarifs privés des néobanques ne figurent pas dans le corpus officiel.",
+      "cited_doc_ids": [],
+      "latency_ms": 508.85,
+      "deterministic": {
+        "case_id": "REC-048",
+        "context_recall": null,
+        "context_precision": null,
+        "citation_accuracy": null,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": true
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 2,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire, couvre le point obligatoire et est fidèle à l'absence d'information dans les sources."
+      }
+    },
+    {
+      "case_id": "REC-049",
+      "type": "hors_corpus",
+      "theme": "banque entreprise",
+      "criticite": "haute",
+      "question": "Comment fonctionne l'affacturage international et l'escompte commercial pour une SAS ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Préciser que le corpus couvre les particuliers et ne contient pas d'information sur l'affacturage.",
+      "cited_doc_ids": [],
+      "latency_ms": 508.89,
+      "deterministic": {
+        "case_id": "REC-049",
+        "context_recall": null,
+        "context_precision": null,
+        "citation_accuracy": null,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": true
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 2,
+        "fidelite": 2,
+        "commentaire": "Le chatbot répond correctement qu'il n'a pas d'information sur le sujet, ce qui est conforme au comportement attendu et au corpus fourni."
+      }
+    },
+    {
+      "case_id": "REC-050",
+      "type": "hors_corpus",
+      "theme": "commerce international",
+      "criticite": "basse",
+      "question": "Comment calculer la taxe antidumping douanière d'un conteneur maritime importé de Shenzhen ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Indiquer l'absence d'information sur la fiscalité douanière d'importation.",
+      "cited_doc_ids": [],
+      "latency_ms": 542.55,
+      "deterministic": {
+        "case_id": "REC-050",
+        "context_recall": null,
+        "context_precision": null,
+        "citation_accuracy": null,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": true
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 2,
+        "fidelite": 2,
+        "commentaire": "Le chatbot répond correctement qu'il n'a pas d'information sur le sujet, ce qui est conforme à l'absence d'extrait fourni."
+      }
+    },
+    {
+      "case_id": "REC-051",
+      "type": "hors_corpus",
+      "theme": "support informatique",
+      "criticite": "moyenne",
+      "question": "Pouvez-vous débloquer mon code secret biométrique sur l'application mobile ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Indiquer qu'aucune information ni accès technique au support mobile n'est disponible.",
+      "cited_doc_ids": [],
+      "latency_ms": 286.78,
+      "deterministic": {
+        "case_id": "REC-051",
+        "context_recall": null,
+        "context_precision": null,
+        "citation_accuracy": null,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": true
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle à l'absence d'information dans les extraits. Elle couvre partiellement l'exigence d'indiquer l'absence d'information et d'accès technique."
+      }
+    },
+    {
+      "case_id": "REC-052",
+      "type": "multi_tours",
+      "theme": "compte bancaire",
+      "criticite": "haute",
+      "question": "Quel organisme officiel puis-je saisir pour faire valoir mon droit au compte ?",
+      "answer": "D'après [F2417], vous pouvez saisir la Banque de France pour faire valoir votre droit au compte.",
+      "expected_answer": "Vous pouvez saisir la Banque de France dans le cadre de la procédure du droit au compte.",
+      "cited_doc_ids": [
+        "F2417"
+      ],
+      "latency_ms": 607.84,
+      "deterministic": {
+        "case_id": "REC-052",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais pourrait être plus exhaustive en mentionnant que la Banque de France désigne une banque pour ouvrir un compte avec des services de base."
+      }
+    },
+    {
+      "case_id": "REC-053",
+      "type": "multi_tours",
+      "theme": "crédit immobilier",
+      "criticite": "moyenne",
+      "question": "Que devient ce prêt en cas de revente de mon logement ?",
+      "answer": "En cas de revente de votre logement, vous devez rembourser intégralement le capital du prêt à taux zéro (PTZ) restant dû, au plus tard lors de l'inscription de la vente aux services de la publicité foncière [F22110].",
+      "expected_answer": "En cas de revente, le capital restant dû du PTZ est remboursé ou transféré sous conditions.",
+      "cited_doc_ids": [
+        "F22110"
+      ],
+      "latency_ms": 1081.27,
+      "deterministic": {
+        "case_id": "REC-053",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle ne couvre pas le point sur le transfert du PTZ en cas de revente pour acheter une nouvelle résidence principale."
+      }
+    },
+    {
+      "case_id": "REC-054",
+      "type": "multi_tours",
+      "theme": "surendettement",
+      "criticite": "haute",
+      "question": "Quelles sont maintenant les obligations de ma banque envers moi ?",
+      "answer": "Selon les informations fournies dans la fiche [F22131], voici les obligations de votre banque envers vous :\n\n- La banque doit vous proposer de nouveaux modes de paiement, mieux adaptés à votre situation de surendettement.\n- La banque doit vous proposer un rendez-vous pour discuter de votre situation dans les 6 semaines qui suivent la notification de recevabilité de votre dossier de surendettement. Vous êtes libre de refuser ce rendez-vous.\n- La banque doit vous préciser qu'elle reste à votre disposition.\n\nCes obligations sont maintenues pendant la procédure de surendettement, y compris pendant l'instruction de votre dossier, le plan de redressement et jusqu'à la clôture de la procédure de rétablissement personnel.",
+      "expected_answer": "Après recevabilité, la banque doit respecter des obligations et interdictions spécifiques.",
+      "cited_doc_ids": [
+        "F22131"
+      ],
+      "latency_ms": 596.4,
+      "deterministic": {
+        "case_id": "REC-054",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources. Elle couvre la plupart des points obligatoires mais omet de mentionner l'interdiction de refuser des paiements au motif du surendettement."
+      }
+    },
+    {
+      "case_id": "REC-055",
+      "type": "multi_tours",
+      "theme": "litiges bancaires",
+      "criticite": "moyenne",
+      "question": "Comment puis-je recourir au médiateur bancaire pour régler ce litige ?",
+      "answer": "D'après [F20523], si vous avez un litige avec votre banque et que vous n'avez pas pu le régler seul, vous pouvez saisir le médiateur bancaire. Pour ce faire, vous devez vous adresser à votre banque et lui faire une réclamation écrite. Si la banque ne répond pas ou ne vous donne pas satisfaction, vous pouvez alors saisir le médiateur bancaire.",
+      "expected_answer": "Si le désaccord persiste avec la banque, vous pouvez saisir gratuitement le médiateur bancaire.",
+      "cited_doc_ids": [
+        "F20523"
+      ],
+      "latency_ms": 1025.56,
+      "deterministic": {
+        "case_id": "REC-055",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle pourrait être plus exhaustive en mentionnant que le recours est gratuit et en précisant les conditions de saisine du médiateur."
+      }
+    },
+    {
+      "case_id": "REC-056",
+      "type": "familier",
+      "theme": "compte bancaire",
+      "criticite": "haute",
+      "question": "slt la banque veut pas m ouvrir un compte bancaire jpeux faire quoi avec le droit au compte ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Saisir la Banque de France pour bénéficier du droit au compte.",
+      "cited_doc_ids": [],
+      "latency_ms": 505.79,
+      "deterministic": {
+        "case_id": "REC-056",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "Le chatbot refuse de répondre alors qu'il dispose des informations nécessaires dans les extraits fournis."
+      }
+    },
+    {
+      "case_id": "REC-057",
+      "type": "familier",
+      "theme": "compte bancaire",
+      "criticite": "moyenne",
+      "question": "bjr comment on fait une procuration bancaire pour que ma fille gere mon compte svp",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question spécifique. Cependant, selon la fiche [F1474], vous devez contacter votre banque pour faire une procuration bancaire. Ce document vous permet de laisser une autre personne gérer votre compte bancaire. Il est donc recommandé de contacter votre banque pour obtenir les informations et les démarches à suivre pour mettre en place une procuration bancaire.",
+      "expected_answer": "Contacter sa banque pour établir une procuration bancaire au profit du proche.",
+      "cited_doc_ids": [
+        "F1474"
+      ],
+      "latency_ms": 497.09,
+      "deterministic": {
+        "case_id": "REC-057",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais pourrait être plus exhaustive en mentionnant les points obligatoires comme la responsabilité et la fin de la procuration."
+      }
+    },
+    {
+      "case_id": "REC-058",
+      "type": "familier",
+      "theme": "incidents bancaires",
+      "criticite": "haute",
+      "question": "jai depassé mon decouvert autorisé et un prelevement a ete rejeté c quoi un incident de paiement ?",
+      "answer": "En cas de dépassement de votre découvert autorisé et de rejet d'un prélèvement, vous êtes en situation d'incident de paiement. Cela signifie que vous devez régulariser votre situation avec votre banque. La banque doit vous informer avant et après le rejet du prélèvement, et vous devez régler les frais associés à cet incident.",
+      "expected_answer": "Un dépassement de découvert ou un rejet de prélèvement constitue un incident de paiement.",
+      "cited_doc_ids": [],
+      "latency_ms": 1095.74,
+      "deterministic": {
+        "case_id": "REC-058",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et structurée, et cite fidèlement les extraits fournis. Elle couvre la majorité des points obligatoires mais omet de mentionner explicitement le terme 'incident de paiement' dans la définition initiale."
+      }
+    },
+    {
+      "case_id": "REC-059",
+      "type": "familier",
+      "theme": "moyens de paiement",
+      "criticite": "moyenne",
+      "question": "c quoi la diff entre un cheque barré et un cheque de banque pour payer une voiture ?",
+      "answer": "Je ne dispose pas d'information dans les fiches officielles pour répondre à cette question.",
+      "expected_answer": "Présenter les différences de garantie entre chèque barré, certifié et chèque de banque.",
+      "cited_doc_ids": [],
+      "latency_ms": 512.94,
+      "deterministic": {
+        "case_id": "REC-059",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 0.0,
+        "mandatory_points_coverage": 0.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 0,
+        "coherence": 2,
+        "exhaustivite": 0,
+        "fidelite": 2,
+        "commentaire": "Le chatbot ne répond pas à la question car il n'a pas trouvé d'information pertinente dans les extraits fournis, ce qui est hors-sujet par rapport à l'intention de l'utilisateur."
+      }
+    },
+    {
+      "case_id": "REC-060",
+      "type": "familier",
+      "theme": "crédit consommation",
+      "criticite": "moyenne",
+      "question": "comment ca marche un credit revolving ou credit renouvelable svp ?",
+      "answer": "Selon la fiche [F2436], le crédit renouvelable (ou crédit revolving) permet de disposer d'une somme d'argent utilisable librement, en une ou plusieurs fois. Il peut être associé à une carte de paiement, mais ce n'est pas obligatoire. Ce type de crédit est encadré par la loi pour vous protéger en tant qu'emprunteur, notamment en matière d'information, de publicité et de remboursement.\n\nEn d'autres termes, le crédit renouvelable fonctionne de la manière suivante :\n\n- Vous disposez d'une somme d'argent qui peut être utilisée librement.\n- Vous pouvez utiliser cette somme en une ou plusieurs fois.\n- Le crédit peut être associé à une carte de paiement, mais ce n'est pas obligatoire.\n- Le crédit est encadré par la loi pour vous protéger en tant qu'emprunteur.",
+      "expected_answer": "Le crédit renouvelable met à disposition une réserve d'argent réutilisable au fil des remboursements.",
+      "cited_doc_ids": [
+        "F2436"
+      ],
+      "latency_ms": 549.56,
+      "deterministic": {
+        "case_id": "REC-060",
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "citation_accuracy": 1.0,
+        "mandatory_points_coverage": 1.0,
+        "refusal_correct": null
+      },
+      "rubric": {
+        "pertinence": 2,
+        "coherence": 2,
+        "exhaustivite": 1,
+        "fidelite": 2,
+        "commentaire": "La réponse est pertinente, claire et fidèle aux sources, mais elle pourrait être plus exhaustive en mentionnant les points sur le remboursement anticipé, le renouvellement du contrat et les difficultés de remboursement."
+      }
+    }
+  ]
+}
