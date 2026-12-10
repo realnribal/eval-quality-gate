@@ -1,3 +1,4 @@
+import os
 import statistics
 from datetime import UTC, datetime
 from pathlib import Path
@@ -65,7 +66,7 @@ def run_evaluation_campaign(
 
     if mode == "hf":
         chat_client = OpenAICompatibleLLMClient()
-        judge_client = OpenAICompatibleLLMClient(model_name=None)
+        judge_client = OpenAICompatibleLLMClient(model_name=os.getenv("HF_JUDGE_MODEL") or None)
         judge = LLMJudge(llm_client=judge_client, rubric=load_rubric())
         chat_model, judge_model = chat_client.model_name, judge_client.model_name
     else:

@@ -1,5 +1,6 @@
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 import yaml
@@ -109,8 +110,10 @@ class LLMJudge:
             "Note chaque critère par un entier 0, 1 ou 2 selon cette grille officielle :",
         ]
         for key, spec in self.rubric.criteres.items():
-            lines.append(f"- {key} ({spec.label}) : 0={spec.niveaux[0]} | "
-                         f"1={spec.niveaux[1]} | 2={spec.niveaux[2]}")
+            lines.append(
+                f"- {key} ({spec.label}) : 0={spec.niveaux[0]} | "
+                f"1={spec.niveaux[1]} | 2={spec.niveaux[2]}"
+            )
         lines.append(
             "Réponds UNIQUEMENT par un objet JSON valide de la forme : "
             '{"pertinence": 2, "coherence": 2, "exhaustivite": 1, "fidelite": 2, '
@@ -119,9 +122,12 @@ class LLMJudge:
         return "\n".join(lines)
 
     def score(self, case: TestCase, rag_answer: RAGAnswer) -> RubricScores:
-        contexts = "\n".join(
-            f"[{c.doc_id}] {c.title}: {c.text[:450]}" for c in rag_answer.retrieved_chunks
-        ) or "AUCUN EXTRAIT"
+        contexts = (
+            "\n".join(
+                f"[{c.doc_id}] {c.title}: {c.text[:450]}" for c in rag_answer.retrieved_chunks
+            )
+            or "AUCUN EXTRAIT"
+        )
         user_prompt = (
             f"Question : {case.question}\n"
             f"Comportement attendu : {case.comportement_attendu}\n"
@@ -136,6 +142,40 @@ class LLMJudge:
         )
         match = _JSON_BLOCK_RE.search(res.text)
         if not match:
-            raise ValueError(f"Le juge LLM n'a pas renvoyé de JSON exploitable : {res.text}")
-        parsed = json.loads(match.group(0))
-        return RubricScores.model_validate(parsed)
+            return RubricScores(
+                pertinence=0,
+                coherence=0,
+                exhaustivite=0,
+                fidelite=0,
+                commentaire=f"Fallback parse JSON manquant: {res.text[:120]}",
+            )
+        try:
+            raw = json.loads(match.group(0))
+        except json.JSONDecodeError:
+            return RubricScores(
+                pertinence=0,
+                coherence=0,
+                exhaustivite=0,
+                fidelite=0,
+                commentaire=f"Fallback JSON invalide: {match.group(0)[:120]}",
+            )
+
+        norm = {}
+        for k, v in raw.items():
+            clean_k = "".join(
+                c
+                for c in unicodedata.normalize("NFKD", str(k).lower().strip())
+                if not unicodedata.combining(c)
+            )
+            norm[clean_k] = v
+
+        missing = [
+            k for k in ("pertinence", "coherence", "exhaustivite", "fidelite") if k not in norm
+        ]
+        for k in missing:
+            norm[k] = 0
+        if missing:
+            norm["commentaire"] = f"[clés manquantes: {missing}] " + str(
+                norm.get("commentaire", "")
+            )
+        return RubricScores.model_validate(norm)
