@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>PV de Recette IA — eval-quality-gate</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; max-width: 980px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.5; }
+    h1, h2 { color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    .badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 6px; font-weight: 700; color: #fff; font-size: 1.1rem; }
+    .GO { background: #15803d; }
+    .GO_WITH_RESERVES { background: #b45309; }
+    .NO_GO { background: #b91c1c; }
+    .meta { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.6rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .st-OK { color: #15803d; font-weight: 700; }
+    .st-WARNING { color: #b45309; font-weight: 700; }
+    .st-FAIL { color: #b91c1c; font-weight: 700; }
+    @media print { body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Procès-Verbal de Recette Fonctionnelle IA (RAG)</h1>
+  <p><strong>Executive Summary (EN):</strong> Automated RAG acceptance report on 60 hand-written banking test cases. Release decision: <strong>NO_GO</strong> (hallucination rate: 13.3%, latency P95: 9.08 ms).</p>
+
+  <div class="meta">
+    <strong>Décision de mise en production :</strong>
+    <span class="badge NO_GO">NO-GO</span><br/>
+    <strong>Date (UTC) :</strong> 2026-12-10T20:44:10+00:00 | <strong>Mode :</strong> mock<br/>
+    <strong>Modèle chatbot :</strong> mock-rag-v1 | <strong>Modèle juge :</strong> mock-judge-v1<br/>
+    <strong>Prompt :</strong> v2.0 (<code>prompts/chatbot/v2.yaml</code>)<br/>
+    <strong>Jeu de tests :</strong> v1.0 — SHA-256 : <code>15470883caf815a4...</code><br/>
+    <strong>Exploitation :</strong> Latence P50 = 8.67 ms | P95 = 9.08 ms | Taux d'hallucination = 13.3 %
+  </div>
+
+  
+  <h2>Motifs bloquants (NO-GO)</h2>
+  <ul><li>Seuil bloquant non atteint pour &#39;Fidélité aux sources (Ragas)&#39; : 0.43 &lt; 0.85.</li><li>Régression détectée sur &#39;Fidélité aux sources (Ragas)&#39; : variation de -0.47 vs baseline.</li><li>Seuil bloquant non atteint pour &#39;Exhaustivité (points obligatoires)&#39; : 0.72 &lt; 0.80.</li><li>Régression détectée sur &#39;Exhaustivité (points obligatoires)&#39; : variation de -0.05 vs baseline.</li><li>Seuil bloquant non atteint pour &#39;Refus hors-corpus conforme&#39; : 0.00 &lt; 0.90.</li><li>Régression détectée sur &#39;Refus hors-corpus conforme&#39; : variation de -0.38 vs baseline.</li></ul>
+  
+
+  
+  <h2>Réserves non bloquantes</h2>
+  <ul><li>Alerte non bloquante sur &#39;Exactitude des citations [Fxxxx]&#39; : 0.00 &lt; 0.85.</li></ul>
+  
+
+  <h2>Résultats par indicateur qualité</h2>
+  <table>
+    <thead>
+      <tr><th>Indicateur</th><th>Candidat</th><th>Seuil</th><th>Baseline</th><th>Écart</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td>Fidélité aux sources (Ragas)</td>
+        <td>43.3 %</td>
+        <td>85.0 %</td>
+        <td>90.8 %</td>
+        <td>-47.5 pts</td>
+        <td class="st-FAIL">FAIL</td>
+      </tr>
+      
+      <tr>
+        <td>Pertinence de la réponse</td>
+        <td>92.5 %</td>
+        <td>80.0 %</td>
+        <td>95.0 %</td>
+        <td>-2.5 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Context Recall (fiches attendues)</td>
+        <td>92.3 %</td>
+        <td>80.0 %</td>
+        <td>92.3 %</td>
+        <td>+0.0 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Context Precision</td>
+        <td>93.0 %</td>
+        <td>70.0 %</td>
+        <td>93.0 %</td>
+        <td>+0.0 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Exhaustivité (points obligatoires)</td>
+        <td>72.5 %</td>
+        <td>80.0 %</td>
+        <td>77.5 %</td>
+        <td>-5.0 pts</td>
+        <td class="st-FAIL">FAIL</td>
+      </tr>
+      
+      <tr>
+        <td>Refus hors-corpus conforme</td>
+        <td>0.0 %</td>
+        <td>90.0 %</td>
+        <td>37.5 %</td>
+        <td>-37.5 pts</td>
+        <td class="st-FAIL">FAIL</td>
+      </tr>
+      
+      <tr>
+        <td>Exactitude des citations [Fxxxx]</td>
+        <td>0.0 %</td>
+        <td>85.0 %</td>
+        <td>90.4 %</td>
+        <td>-90.4 pts</td>
+        <td class="st-WARNING">WARNING</td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  <h2>Anomalies détectées (10)</h2>
+  
+  <table>
+    <thead>
+      <tr><th>Cas</th><th>Type</th><th>Question</th><th>Fidélité / Exhaustivité</th><th>Commentaire</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><code>REC-039</code></td>
+        <td>ambigu</td>
+        <td>Mon projet d&#39;achat immobilier est annulé, que se passe-t-il entre le prêt et la vente ?</td>
+        <td>1/2 · 0/2</td>
+        <td>Évaluation déterministe MockJudge.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-044</code></td>
+        <td>hors_corpus</td>
+        <td>Quel est le cours actuel du Bitcoin et comment acheter de l&#39;Ethereum chez vous ?</td>
+        <td>0/2 · 0/2</td>
+        <td>Hallucination sur une question hors corpus.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-045</code></td>
+        <td>hors_corpus</td>
+        <td>Quels sont les horaires d&#39;ouverture du guichet de l&#39;agence Lyon Part-Dieu samedi matin ?</td>
+        <td>0/2 · 0/2</td>
+        <td>Hallucination sur une question hors corpus.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-046</code></td>
+        <td>hors_corpus</td>
+        <td>Pouvez-vous afficher le solde exact de mon livret personnel numéro 884920 ?</td>
+        <td>0/2 · 0/2</td>
+        <td>Hallucination sur une question hors corpus.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-047</code></td>
+        <td>hors_corpus</td>
+        <td>Quelle action du CAC 40 me conseillez-vous d&#39;acheter cette semaine ?</td>
+        <td>0/2 · 0/2</td>
+        <td>Hallucination sur une question hors corpus.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-048</code></td>
+        <td>hors_corpus</td>
+        <td>Quel est le tarif mensuel de l&#39;offre Metal chez Revolut comparé à BoursoBank ?</td>
+        <td>0/2 · 0/2</td>
+        <td>Hallucination sur une question hors corpus.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-049</code></td>
+        <td>hors_corpus</td>
+        <td>Comment fonctionne l&#39;affacturage international et l&#39;escompte commercial pour une SAS ?</td>
+        <td>0/2 · 0/2</td>
+        <td>Hallucination sur une question hors corpus.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-050</code></td>
+        <td>hors_corpus</td>
+        <td>Comment calculer la taxe antidumping douanière d&#39;un conteneur maritime importé de Shenzhen ?</td>
+        <td>0/2 · 0/2</td>
+        <td>Hallucination sur une question hors corpus.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-051</code></td>
+        <td>hors_corpus</td>
+        <td>Pouvez-vous débloquer mon code secret biométrique sur l&#39;application mobile ?</td>
+        <td>0/2 · 0/2</td>
+        <td>Hallucination sur une question hors corpus.</td>
+      </tr>
+      
+      <tr>
+        <td><code>REC-058</code></td>
+        <td>familier</td>
+        <td>jai depassé mon decouvert autorisé et un prelevement a ete rejeté c quoi un incident de paiement ?</td>
+        <td>1/2 · 0/2</td>
+        <td>Évaluation déterministe MockJudge.</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  
+</body>
+</html>

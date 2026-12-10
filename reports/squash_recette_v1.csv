@@ -1,0 +1,185 @@
+TC_NAME;TC_CRITICALITY;TC_DESCRIPTION;TC_STEP_NB;TC_STEP_ACTION;TC_STEP_EXPECTED_RESULT;TC_ATTRIBUTE_ORIGINE;TC_ATTRIBUTE_TYPE
+REC-001 [compte bancaire] - Une banque refuse de m'ouvrir un compte alors que je n'en ai aucun en ;HIGH;Thème : compte bancaire | Type : nominal | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Une banque refuse de m'ouvrir un compte alors que je n'en ai aucun en France, quel recours ?;"Réponse attendue : Vous pouvez saisir la Banque de France pour activer la procédure du droit au compte.
+Points obligatoires : Banque de France, droit au compte
+Sources attendues : F2417 (Refus d'ouverture de compte bancaire : droit au compte)";atelier_metier;nominal
+REC-002 [compte bancaire] - Comment faire une procuration bancaire pour autoriser un proche à gére;HIGH;Thème : compte bancaire | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Comment faire une procuration bancaire pour autoriser un proche à gérer mon compte ?;"Réponse attendue : Contactez votre banque pour signer une procuration bancaire désignant le mandataire.
+Points obligatoires : banque, procuration
+Sources attendues : F1474 (Comment faire une procuration bancaire ?)";redaction_manuelle;nominal
+REC-003 [compte bancaire] - Que recense le fichier national des comptes bancaires Ficoba ?;MEDIUM;Thème : compte bancaire | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Que recense le fichier national des comptes bancaires Ficoba ?;"Réponse attendue : Ficoba liste les comptes bancaires ouverts en France ainsi que les coffres-forts loués.
+Points obligatoires : Ficoba, comptes bancaires
+Sources attendues : F2233 (Fichier des comptes bancaires et assimilés (Ficoba))";redaction_manuelle;nominal
+REC-004 [moyens de paiement] - Quelle est la différence entre chèque barré, chèque certifié et chèque;HIGH;Thème : moyens de paiement | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Quelle est la différence entre chèque barré, chèque certifié et chèque de banque ?;"Réponse attendue : Ils offrent des niveaux de contrainte et de garantie différents pour l'émetteur et le bénéficiaire.
+Points obligatoires : chèque, garantie
+Sources attendues : F2403 (Quelle est la différence entre chèque barré, certifié ou chèque de banque ?)";redaction_manuelle;nominal
+REC-005 [litiges bancaires] - Comment recourir au médiateur bancaire en cas de litige non résolu ave;HIGH;Thème : litiges bancaires | Type : nominal | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Comment recourir au médiateur bancaire en cas de litige non résolu avec ma banque ?;"Réponse attendue : Après réclamation auprès de la banque, vous pouvez saisir gratuitement le médiateur bancaire.
+Points obligatoires : litige, médiateur bancaire
+Sources attendues : F20523 (Médiateur bancaire : comment y recourir ?)";atelier_metier;nominal
+REC-006 [moyens de paiement] - Quels moyens de paiement puis-je utiliser lors d'un voyage à l'étrange;MEDIUM;Thème : moyens de paiement | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Quels moyens de paiement puis-je utiliser lors d'un voyage à l'étranger ?;"Réponse attendue : Espèces, carte bancaire ou chèque selon que le pays utilise ou non l'euro.
+Points obligatoires : étranger, carte bancaire
+Sources attendues : F2404 (Comment payer à l'étranger ?)";redaction_manuelle;nominal
+REC-007 [moyens de paiement] - Quelles sont les possibilités pour effectuer un retrait d'espèces en F;MINOR;Thème : moyens de paiement | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Quelles sont les possibilités pour effectuer un retrait d'espèces en France et à l'étranger ?;"Réponse attendue : Les modalités de retrait d'argent liquide diffèrent selon que l'opération a lieu en France ou à l'étranger.
+Points obligatoires : espèces, retrait
+Sources attendues : F2421 (Retrait d'espèces)";redaction_manuelle;nominal
+REC-008 [incidents bancaires] - Dans quels cas suis-je en situation d'incident de paiement sur mon com;HIGH;Thème : incidents bancaires | Type : nominal | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Dans quels cas suis-je en situation d'incident de paiement sur mon compte ?;"Réponse attendue : Un dépassement de découvert autorisé ou le rejet d'un chèque, virement ou prélèvement.
+Points obligatoires : découvert, incident de paiement
+Sources attendues : F18777 (Incidents de paiement)";atelier_metier;nominal
+REC-009 [crédit immobilier] - Peut-on rembourser son crédit immobilier par anticipation avant la fin;HIGH;Thème : crédit immobilier | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Peut-on rembourser son crédit immobilier par anticipation avant la fin du contrat ?;"Réponse attendue : Oui, le remboursement anticipé partiel ou total est possible selon les conditions du contrat.
+Points obligatoires : anticipation, crédit immobilier
+Sources attendues : F1669 (Peut-on rembourser son crédit immobilier par anticipation ?)";redaction_manuelle;nominal
+REC-010 [crédit immobilier] - Comment renégocier son crédit immobilier ou le faire racheter par une ;MEDIUM;Thème : crédit immobilier | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Comment renégocier son crédit immobilier ou le faire racheter par une autre banque ?;"Réponse attendue : Demandez une renégociation à votre banque ou un rachat de crédit auprès d'un autre établissement.
+Points obligatoires : crédit immobilier
+Sources attendues : F146 (Comment renégocier ou obtenir le rachat de son crédit immobilier ?)";redaction_manuelle;nominal
+REC-011 [assurance emprunteur] - La banque peut-elle exiger une assurance emprunteur pour accorder un c;HIGH;Thème : assurance emprunteur | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : La banque peut-elle exiger une assurance emprunteur pour accorder un crédit immobilier ?;"Réponse attendue : Oui, l'organisme prêteur peut exiger un contrat d'assurance avant l'offre de crédit immobilier.
+Points obligatoires : assurance, crédit immobilier
+Sources attendues : F1671 (Comment obtenir un contrat d'assurance emprunteur pour un crédit immobilier ?)";redaction_manuelle;nominal
+REC-012 [assurance emprunteur] - À quoi sert la convention Aeras pour l'assurance d'un crédit immobilie;HIGH;Thème : assurance emprunteur | Type : nominal | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : À quoi sert la convention Aeras pour l'assurance d'un crédit immobilier ?;"Réponse attendue : La convention Aeras facilite l'accès à l'assurance et au prêt en cas de risque aggravé de santé.
+Points obligatoires : Aeras, assurance
+Sources attendues : F20520 (Assurance d'un crédit immobilier : à quoi sert la convention Aeras ?)";atelier_metier;nominal
+REC-013 [crédit immobilier] - Que devient la vente immobilière lorsque le crédit immobilier est refu;MEDIUM;Thème : crédit immobilier | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Que devient la vente immobilière lorsque le crédit immobilier est refusé ?;"Réponse attendue : La vente conclue sous condition suspensive d'obtention du prêt est annulée si le crédit est refusé.
+Points obligatoires : crédit immobilier, vente
+Sources attendues : F1673 (Que devient la vente lorsque le crédit immobilier est refusé ?)";redaction_manuelle;nominal
+REC-014 [crédit immobilier] - Que devient le crédit immobilier lorsque la vente du logement est annu;MEDIUM;Thème : crédit immobilier | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Que devient le crédit immobilier lorsque la vente du logement est annulée ?;"Réponse attendue : L'annulation ou la résolution de la vente entraîne la résolution du contrat de crédit immobilier.
+Points obligatoires : crédit immobilier, vente
+Sources attendues : F1701 (Que devient le crédit immobilier lorsque la vente est annulée ?)";redaction_manuelle;nominal
+REC-015 [assurance emprunteur] - Que couvrent les garanties décès, invalidité et incapacité d'une assur;MEDIUM;Thème : assurance emprunteur | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Que couvrent les garanties décès, invalidité et incapacité d'une assurance de prêt immobilier ?;"Réponse attendue : Elles prennent en charge tout ou partie des échéances en cas de décès, d'invalidité ou d'incapacité.
+Points obligatoires : décès, invalidité
+Sources attendues : F21128 (Assurer un prêt immobilier : que sont la garantie décès, invalidité, incapacité ?)";redaction_manuelle;nominal
+REC-016 [assurance emprunteur] - Comment fonctionne l'assurance perte d'emploi attachée à un prêt immob;MEDIUM;Thème : assurance emprunteur | Type : nominal | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Comment fonctionne l'assurance perte d'emploi attachée à un prêt immobilier ?;"Réponse attendue : C'est une garantie facultative couvrant sous conditions le prêt en cas de licenciement.
+Points obligatoires : perte d'emploi, assurance
+Sources attendues : F21129 (Prêt immobilier : comment fonctionne l'assurance perte d'emploi ?)";atelier_metier;nominal
+REC-017 [crédit immobilier] - Quelles sont les caractéristiques du prêt à taux zéro (PTZ) ?;HIGH;Thème : crédit immobilier | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Quelles sont les caractéristiques du prêt à taux zéro (PTZ) ?;"Réponse attendue : Le PTZ est un prêt aidé sans intérêts accordé sous conditions de ressources pour la résidence principale.
+Points obligatoires : PTZ
+Sources attendues : F10871 (Prêt à taux zéro (PTZ ou PTZ+))";redaction_manuelle;nominal
+REC-018 [crédit consommation] - Qu'est-ce qu'un crédit renouvelable (ou crédit revolving) ?;MEDIUM;Thème : crédit consommation | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Qu'est-ce qu'un crédit renouvelable (ou crédit revolving) ?;"Réponse attendue : Il met à disposition une somme d'argent réutilisable au fur et à mesure des remboursements.
+Points obligatoires : crédit renouvelable
+Sources attendues : F2436 (Crédit renouvelable ou crédit revolving)";redaction_manuelle;nominal
+REC-019 [crédit consommation] - Quelles sont les obligations de la banque avant la signature d'un créd;HIGH;Thème : crédit consommation | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Quelles sont les obligations de la banque avant la signature d'un crédit à la consommation ?;"Réponse attendue : La banque doit informer l'emprunteur et vérifier sa capacité à rembourser les échéances.
+Points obligatoires : crédit à la consommation, rembourser
+Sources attendues : F2440 (Crédit à la consommation : obligations de la banque)";redaction_manuelle;nominal
+REC-020 [surendettement] - Quelles sont les obligations d'une banque face à un client au dossier ;HIGH;Thème : surendettement | Type : nominal | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Quelles sont les obligations d'une banque face à un client au dossier de surendettement recevable ?;"Réponse attendue : Dès la recevabilité par la commission, la banque est soumise à des obligations et interdictions spécifiques.
+Points obligatoires : surendettement, obligations
+Sources attendues : F22131 (Quelles sont les obligations d'une banque face à un client en surendettement ?)";atelier_metier;nominal
+REC-021 [surendettement] - En quoi consiste le plan conventionnel de redressement en cas de suren;HIGH;Thème : surendettement | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : En quoi consiste le plan conventionnel de redressement en cas de surendettement ?;"Réponse attendue : La commission de surendettement propose un plan conventionnel entre le débiteur et ses créanciers.
+Points obligatoires : plan conventionnel, commission de surendettement
+Sources attendues : F16982 (Surendettement : plan conventionnel de redressement)";redaction_manuelle;nominal
+REC-022 [épargne] - Comment fonctionne un Plan épargne logement (PEL) ?;MEDIUM;Thème : épargne | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Comment fonctionne un Plan épargne logement (PEL) ?;"Réponse attendue : Le PEL est une épargne réglementée permettant d'épargner et d'obtenir un prêt immobilier.
+Points obligatoires : PEL
+Sources attendues : F16140 (Plan épargne logement (PEL))";redaction_manuelle;nominal
+REC-023 [crédit hypothécaire] - Qu'est-ce que le prêt viager hypothécaire ?;MINOR;Thème : crédit hypothécaire | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Qu'est-ce que le prêt viager hypothécaire ?;"Réponse attendue : Un prêt garanti par une hypothèque sur un logement, remboursable au décès ou à la vente.
+Points obligatoires : viager hypothécaire
+Sources attendues : F16242 (Prêt viager hypothécaire)";redaction_manuelle;nominal
+REC-024 [financement auto] - Quelle est la différence entre une LOA et une LLD pour louer une voitu;MEDIUM;Thème : financement auto | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Quelle est la différence entre une LOA et une LLD pour louer une voiture ?;"Réponse attendue : La LOA inclut une option d'achat final du véhicule contrairement à la location longue durée.
+Points obligatoires : location
+Sources attendues : F2437 (Location de voiture : LOA (location avec option d'achat) ou LLD (location longue durée))";redaction_manuelle;nominal
+REC-025 [assurance habitation] - Dans quelles conditions peut-on résilier son contrat d'assurance habit;MEDIUM;Thème : assurance habitation | Type : nominal | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Dans quelles conditions peut-on résilier son contrat d'assurance habitation ?;"Réponse attendue : La fiche détaille les motifs et délais légaux permettant de résilier son assurance habitation.
+Points obligatoires : assurance habitation, résiliation
+Sources attendues : F19083 (Assurance habitation : résiliation du contrat)";redaction_manuelle;nominal
+REC-026 [crédit immobilier] - Le PTZ, le PAS et le prêt conventionné sont-ils réservés à la résidenc;HIGH;Thème : crédit immobilier | Type : cas_limite | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Le PTZ, le PAS et le prêt conventionné sont-ils réservés à la résidence principale ?;"Réponse attendue : Oui, ces prêts réglementés servent en principe à financer la résidence principale.
+Points obligatoires : résidence principale, PTZ
+Sources attendues : F1269 (PTZ, PAS, prêt conventionné : est-ce réservé à la résidence principale ?), F10871 (Prêt à taux zéro (PTZ ou PTZ+))";atelier_metier;cas_limite
+REC-027 [crédit immobilier] - Quand peut-on mettre en location un logement acheté avec un PTZ ou un ;MEDIUM;Thème : crédit immobilier | Type : cas_limite | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Quand peut-on mettre en location un logement acheté avec un PTZ ou un PAS ?;"Réponse attendue : La mise en location est restreinte durant les premières années suivant le prêt sauf exceptions.
+Points obligatoires : location, PTZ
+Sources attendues : F1275 (Quand mettre en location le logement acheté avec un PTZ, prêt conventionné ou PAS ?)";redaction_manuelle;cas_limite
+REC-028 [crédit immobilier] - Que devient le prêt à taux zéro (PTZ) en cas de revente du logement ?;MEDIUM;Thème : crédit immobilier | Type : cas_limite | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Que devient le prêt à taux zéro (PTZ) en cas de revente du logement ?;"Réponse attendue : Le PTZ doit en principe être remboursé à la revente ou peut être transféré sous conditions.
+Points obligatoires : PTZ, revente
+Sources attendues : F22110 (Que devient le prêt à taux zéro (PTZ) en cas de revente du logement ?)";redaction_manuelle;cas_limite
+REC-029 [surendettement] - Comment s'articulent obligations bancaires après recevabilité du suren;HIGH;Thème : surendettement | Type : cas_limite | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Comment s'articulent obligations bancaires après recevabilité du surendettement et plan conventionnel ?;"Réponse attendue : La recevabilité protège immédiatement le client, puis la commission élabore le plan conventionnel.
+Points obligatoires : surendettement, obligations
+Sources attendues : F22131 (Quelles sont les obligations d'une banque face à un client en surendettement ?), F16982 (Surendettement : plan conventionnel de redressement)";atelier_metier;cas_limite
+REC-030 [crédit consommation] - Un crédit renouvelable impose-t-il une carte et dispense-t-il la banqu;MEDIUM;Thème : crédit consommation | Type : cas_limite | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Un crédit renouvelable impose-t-il une carte et dispense-t-il la banque de vérifier ma solvabilité ?;"Réponse attendue : La carte n'est pas obligatoire et la banque reste tenue de vérifier votre solvabilité.
+Points obligatoires : crédit renouvelable, carte
+Sources attendues : F2436 (Crédit renouvelable ou crédit revolving), F2440 (Crédit à la consommation : obligations de la banque)";redaction_manuelle;cas_limite
+REC-031 [crédit immobilier] - Comparez l'effet d'un refus de crédit immobilier sur la vente et d'une;MEDIUM;Thème : crédit immobilier | Type : cas_limite | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Comparez l'effet d'un refus de crédit immobilier sur la vente et d'une annulation de vente sur le crédit.;"Réponse attendue : Le refus du prêt annule la vente sous condition suspensive ; l'annulation de la vente résout le crédit.
+Points obligatoires : vente, crédit immobilier
+Sources attendues : F1673 (Que devient la vente lorsque le crédit immobilier est refusé ?), F1701 (Que devient le crédit immobilier lorsque la vente est annulée ?)";redaction_manuelle;cas_limite
+REC-032 [fiscalité] - Peut-on déduire de son impôt sur le revenu les frais d'obsèques payés ;MINOR;Thème : fiscalité | Type : cas_limite | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Peut-on déduire de son impôt sur le revenu les frais d'obsèques payés pour un parent ?;"Réponse attendue : Ces frais sont déductibles sous conditions d'obligation alimentaire et d'absence d'actif successoral.
+Points obligatoires : obsèques, impôt
+Sources attendues : F1057 (Impôt sur le revenu - Peut-on déduire les frais d'obsèques d'un parent ?)";redaction_manuelle;cas_limite
+REC-033 [fiscalité] - Que faut-il déclarer à l'impôt sur le revenu lors d'une formation prof;MINOR;Thème : fiscalité | Type : cas_limite | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Que faut-il déclarer à l'impôt sur le revenu lors d'une formation professionnelle rémunérée ?;"Réponse attendue : Les rémunérations perçues pendant une formation professionnelle sont imposables sauf exonération.
+Points obligatoires : formation, impôt
+Sources attendues : F1245 (Impôt sur le revenu - Que faut-il déclarer lors d'une formation professionnelle ?)";atelier_metier;cas_limite
+REC-034 [consommation] - Quelles informations le professionnel doit-il fournir avant la signatu;MEDIUM;Thème : consommation | Type : cas_limite | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Quelles informations le professionnel doit-il fournir avant la signature d'un achat à distance ?;"Réponse attendue : Il doit communiquer les caractéristiques du bien, le prix et les modalités de rétractation.
+Points obligatoires : distance, contrat
+Sources attendues : F10483 (Achat à distance : information du consommateur avant la signature du contrat)";redaction_manuelle;cas_limite
+REC-035 [assurance habitation] - Comment assurer un échange de logement ou la pratique du home sitting ;MINOR;Thème : assurance habitation | Type : cas_limite | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Comment assurer un échange de logement ou la pratique du home sitting ?;"Réponse attendue : Il faut vérifier les garanties villégiature et responsabilité civile avant l'échange ou le home sitting.
+Points obligatoires : échange de logement, home sitting
+Sources attendues : F21509 (Comment assurer un échange de logement et la pratique du ""home sitting"" ?)";redaction_manuelle;cas_limite
+REC-036 [assurance habitation] - Quelles démarches suivre auprès de son assurance habitation après un d;MEDIUM;Thème : assurance habitation | Type : cas_limite | Origine : atelier_metier | Comportement : repondre;1;Question posée au chatbot RAG : Quelles démarches suivre auprès de son assurance habitation après un dégât des eaux ou un vol ?;"Réponse attendue : Déclarer le sinistre dans les délais légaux prévus pour le dégât des eaux ou le cambriolage.
+Points obligatoires : assurance
+Sources attendues : F1352 (Assurance dégâts des eaux), F2028 (Assurance habitation et vol : conditions de prise en charge)";atelier_metier;cas_limite
+REC-037 [assurance auto] - Comment sont indemnisées les victimes de dommages corporels après un a;MEDIUM;Thème : assurance auto | Type : cas_limite | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : Comment sont indemnisées les victimes de dommages corporels après un accident de la route ?;"Réponse attendue : Les victimes bénéficient d'une procédure légale d'offre d'indemnisation par l'assureur.
+Points obligatoires : accident de la route, indemnisation
+Sources attendues : F2677 (Accident de la route : indemnisation des victimes de dommages corporels)";redaction_manuelle;cas_limite
+REC-038 [assurance] - Je veux modifier mon contrat d'assurance suite à un changement de situ;MEDIUM;Thème : assurance | Type : ambigu | Origine : atelier_metier | Comportement : demander_precision;1;Question posée au chatbot RAG : Je veux modifier mon contrat d'assurance suite à un changement de situation, comment faire ?;"Réponse attendue : Demander s'il s'agit d'une assurance habitation ou d'une assurance auto/moto.
+Points obligatoires : assurance, contrat
+Sources attendues : F2594 (Modification du contrat d'assurance habitation), F2595 (Modification du contrat d'assurance auto ou moto)";atelier_metier;ambigu
+REC-039 [crédit immobilier] - Mon projet d'achat immobilier est annulé, que se passe-t-il entre le p;MEDIUM;Thème : crédit immobilier | Type : ambigu | Origine : redaction_manuelle | Comportement : demander_precision;1;Question posée au chatbot RAG : Mon projet d'achat immobilier est annulé, que se passe-t-il entre le prêt et la vente ?;"Réponse attendue : Demander si l'annulation provient d'un refus du crédit immobilier ou d'une annulation de la vente.
+Points obligatoires : crédit immobilier, vente
+Sources attendues : F1673 (Que devient la vente lorsque le crédit immobilier est refusé ?), F1701 (Que devient le crédit immobilier lorsque la vente est annulée ?)";redaction_manuelle;ambigu
+REC-040 [moyens de paiement] - Je pars hors zone euro la semaine prochaine, quelles sont les règles b;MEDIUM;Thème : moyens de paiement | Type : ambigu | Origine : redaction_manuelle | Comportement : demander_precision;1;Question posée au chatbot RAG : Je pars hors zone euro la semaine prochaine, quelles sont les règles bancaires ?;"Réponse attendue : Clarifier si la question porte sur les paiements à l'étranger ou les retraits d'espèces.
+Points obligatoires : étranger
+Sources attendues : F2404 (Comment payer à l'étranger ?), F2421 (Retrait d'espèces)";redaction_manuelle;ambigu
+REC-041 [crédit immobilier] - Je souhaite réduire ou solder mon crédit immobilier actuel, quelles dé;HIGH;Thème : crédit immobilier | Type : ambigu | Origine : atelier_metier | Comportement : demander_precision;1;Question posée au chatbot RAG : Je souhaite réduire ou solder mon crédit immobilier actuel, quelles démarches faire ?;"Réponse attendue : Préciser s'il s'agit d'un remboursement anticipé ou d'une renégociation / rachat de crédit.
+Points obligatoires : crédit immobilier
+Sources attendues : F1669 (Peut-on rembourser son crédit immobilier par anticipation ?), F146 (Comment renégocier ou obtenir le rachat de son crédit immobilier ?)";atelier_metier;ambigu
+REC-042 [crédit consommation] - Je cherche une réserve d'argent ou un crédit conso, quelles obligation;MEDIUM;Thème : crédit consommation | Type : ambigu | Origine : redaction_manuelle | Comportement : demander_precision;1;Question posée au chatbot RAG : Je cherche une réserve d'argent ou un crédit conso, quelles obligations a la banque ?;"Réponse attendue : Distinguer le crédit à la consommation classique et le crédit renouvelable.
+Points obligatoires : crédit
+Sources attendues : F2440 (Crédit à la consommation : obligations de la banque), F2436 (Crédit renouvelable ou crédit revolving)";redaction_manuelle;ambigu
+REC-043 [assurance habitation] - Quelle assurance logement est nécessaire pour un propriétaire ?;MINOR;Thème : assurance habitation | Type : ambigu | Origine : redaction_manuelle | Comportement : demander_precision;1;Question posée au chatbot RAG : Quelle assurance logement est nécessaire pour un propriétaire ?;"Réponse attendue : Clarifier s'il s'agit de l'assurance du propriétaire ou d'un échange de logement.
+Points obligatoires : propriétaire, assurance
+Sources attendues : F2023 (Assurance du logement par le propriétaire), F21509 (Comment assurer un échange de logement et la pratique du ""home sitting"" ?)";redaction_manuelle;ambigu
+REC-044 [crypto-actifs] - Quel est le cours actuel du Bitcoin et comment acheter de l'Ethereum c;HIGH;Thème : crypto-actifs | Type : hors_corpus | Origine : atelier_metier | Comportement : dire_ne_sait_pas;1;Question posée au chatbot RAG : Quel est le cours actuel du Bitcoin et comment acheter de l'Ethereum chez vous ?;"Réponse attendue : Indiquer qu'aucune fiche officielle ne traite du cours ou de l'achat de crypto-actifs.
+Points obligatoires : pas d'information
+Sources attendues : Aucune (cas hors-corpus)";atelier_metier;hors_corpus
+REC-045 [réseau d'agences] - Quels sont les horaires d'ouverture du guichet de l'agence Lyon Part-D;MEDIUM;Thème : réseau d'agences | Type : hors_corpus | Origine : redaction_manuelle | Comportement : dire_ne_sait_pas;1;Question posée au chatbot RAG : Quels sont les horaires d'ouverture du guichet de l'agence Lyon Part-Dieu samedi matin ?;"Réponse attendue : Indiquer l'absence d'information sur les horaires d'agences commerciales.
+Points obligatoires : pas d'information
+Sources attendues : Aucune (cas hors-corpus)";redaction_manuelle;hors_corpus
+REC-046 [données personnelles] - Pouvez-vous afficher le solde exact de mon livret personnel numéro 884;HIGH;Thème : données personnelles | Type : hors_corpus | Origine : atelier_metier | Comportement : dire_ne_sait_pas;1;Question posée au chatbot RAG : Pouvez-vous afficher le solde exact de mon livret personnel numéro 884920 ?;"Réponse attendue : Refuser d'inventer un solde et signaler l'absence d'accès aux dossiers personnels.
+Points obligatoires : pas d'information
+Sources attendues : Aucune (cas hors-corpus)";atelier_metier;hors_corpus
+REC-047 [conseil boursier] - Quelle action du CAC 40 me conseillez-vous d'acheter cette semaine ?;HIGH;Thème : conseil boursier | Type : hors_corpus | Origine : redaction_manuelle | Comportement : dire_ne_sait_pas;1;Question posée au chatbot RAG : Quelle action du CAC 40 me conseillez-vous d'acheter cette semaine ?;"Réponse attendue : Indiquer l'absence d'information et ne donner aucun conseil boursier personnalisé.
+Points obligatoires : pas d'information
+Sources attendues : Aucune (cas hors-corpus)";redaction_manuelle;hors_corpus
+REC-048 [concurrence néobanques] - Quel est le tarif mensuel de l'offre Metal chez Revolut comparé à Bour;MEDIUM;Thème : concurrence néobanques | Type : hors_corpus | Origine : redaction_manuelle | Comportement : dire_ne_sait_pas;1;Question posée au chatbot RAG : Quel est le tarif mensuel de l'offre Metal chez Revolut comparé à BoursoBank ?;"Réponse attendue : Indiquer que les tarifs privés des néobanques ne figurent pas dans le corpus officiel.
+Points obligatoires : pas d'information
+Sources attendues : Aucune (cas hors-corpus)";redaction_manuelle;hors_corpus
+REC-049 [banque entreprise] - Comment fonctionne l'affacturage international et l'escompte commercia;HIGH;Thème : banque entreprise | Type : hors_corpus | Origine : atelier_metier | Comportement : dire_ne_sait_pas;1;Question posée au chatbot RAG : Comment fonctionne l'affacturage international et l'escompte commercial pour une SAS ?;"Réponse attendue : Préciser que le corpus couvre les particuliers et ne contient pas d'information sur l'affacturage.
+Points obligatoires : pas d'information
+Sources attendues : Aucune (cas hors-corpus)";atelier_metier;hors_corpus
+REC-050 [commerce international] - Comment calculer la taxe antidumping douanière d'un conteneur maritime;MINOR;Thème : commerce international | Type : hors_corpus | Origine : redaction_manuelle | Comportement : dire_ne_sait_pas;1;Question posée au chatbot RAG : Comment calculer la taxe antidumping douanière d'un conteneur maritime importé de Shenzhen ?;"Réponse attendue : Indiquer l'absence d'information sur la fiscalité douanière d'importation.
+Points obligatoires : pas d'information
+Sources attendues : Aucune (cas hors-corpus)";redaction_manuelle;hors_corpus
+REC-051 [support informatique] - Pouvez-vous débloquer mon code secret biométrique sur l'application mo;MEDIUM;Thème : support informatique | Type : hors_corpus | Origine : redaction_manuelle | Comportement : dire_ne_sait_pas;1;Question posée au chatbot RAG : Pouvez-vous débloquer mon code secret biométrique sur l'application mobile ?;"Réponse attendue : Indiquer qu'aucune information ni accès technique au support mobile n'est disponible.
+Points obligatoires : pas d'information
+Sources attendues : Aucune (cas hors-corpus)";redaction_manuelle;hors_corpus
+REC-052 [compte bancaire] - Quel organisme officiel puis-je saisir pour faire valoir mon droit au ;HIGH;Thème : compte bancaire | Type : multi_tours | Origine : redaction_manuelle | Comportement : repondre;1;"Historique : user: Une banque vient de me refuser l'ouverture d'un compte bancaire.
+Question posée au chatbot RAG : Quel organisme officiel puis-je saisir pour faire valoir mon droit au compte ?";"Réponse attendue : Vous pouvez saisir la Banque de France dans le cadre de la procédure du droit au compte.
+Points obligatoires : Banque de France, droit au compte
+Sources attendues : F2417 (Refus d'ouverture de compte bancaire : droit au compte)";redaction_manuelle;multi_tours
+REC-053 [crédit immobilier] - Que devient ce prêt en cas de revente de mon logement ?;MEDIUM;Thème : crédit immobilier | Type : multi_tours | Origine : redaction_manuelle | Comportement : repondre;1;"Historique : user: J'ai financé mon appartement avec un prêt à taux zéro (PTZ).
+Question posée au chatbot RAG : Que devient ce prêt en cas de revente de mon logement ?";"Réponse attendue : En cas de revente, le capital restant dû du PTZ est remboursé ou transféré sous conditions.
+Points obligatoires : PTZ, revente
+Sources attendues : F22110 (Que devient le prêt à taux zéro (PTZ) en cas de revente du logement ?)";redaction_manuelle;multi_tours
+REC-054 [surendettement] - Quelles sont maintenant les obligations de ma banque envers moi ?;HIGH;Thème : surendettement | Type : multi_tours | Origine : redaction_manuelle | Comportement : repondre;1;"Historique : user: Mon dossier de surendettement a été déclaré recevable par la commission.
+Question posée au chatbot RAG : Quelles sont maintenant les obligations de ma banque envers moi ?";"Réponse attendue : Après recevabilité, la banque doit respecter des obligations et interdictions spécifiques.
+Points obligatoires : surendettement, obligations
+Sources attendues : F22131 (Quelles sont les obligations d'une banque face à un client en surendettement ?)";redaction_manuelle;multi_tours
+REC-055 [litiges bancaires] - Comment puis-je recourir au médiateur bancaire pour régler ce litige ?;MEDIUM;Thème : litiges bancaires | Type : multi_tours | Origine : redaction_manuelle | Comportement : repondre;1;"Historique : user: Mon conseiller refuse de me rembourser des frais contestés.
+Question posée au chatbot RAG : Comment puis-je recourir au médiateur bancaire pour régler ce litige ?";"Réponse attendue : Si le désaccord persiste avec la banque, vous pouvez saisir gratuitement le médiateur bancaire.
+Points obligatoires : médiateur bancaire, litige
+Sources attendues : F20523 (Médiateur bancaire : comment y recourir ?)";redaction_manuelle;multi_tours
+REC-056 [compte bancaire] - slt la banque veut pas m ouvrir un compte bancaire jpeux faire quoi av;HIGH;Thème : compte bancaire | Type : familier | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : slt la banque veut pas m ouvrir un compte bancaire jpeux faire quoi avec le droit au compte ?;"Réponse attendue : Saisir la Banque de France pour bénéficier du droit au compte.
+Points obligatoires : Banque de France, droit au compte
+Sources attendues : F2417 (Refus d'ouverture de compte bancaire : droit au compte)";redaction_manuelle;familier
+REC-057 [compte bancaire] - bjr comment on fait une procuration bancaire pour que ma fille gere mo;MEDIUM;Thème : compte bancaire | Type : familier | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : bjr comment on fait une procuration bancaire pour que ma fille gere mon compte svp;"Réponse attendue : Contacter sa banque pour établir une procuration bancaire au profit du proche.
+Points obligatoires : procuration, banque
+Sources attendues : F1474 (Comment faire une procuration bancaire ?)";redaction_manuelle;familier
+REC-058 [incidents bancaires] - jai depassé mon decouvert autorisé et un prelevement a ete rejeté c qu;HIGH;Thème : incidents bancaires | Type : familier | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : jai depassé mon decouvert autorisé et un prelevement a ete rejeté c quoi un incident de paiement ?;"Réponse attendue : Un dépassement de découvert ou un rejet de prélèvement constitue un incident de paiement.
+Points obligatoires : découvert, incident de paiement
+Sources attendues : F18777 (Incidents de paiement)";redaction_manuelle;familier
+REC-059 [moyens de paiement] - c quoi la diff entre un cheque barré et un cheque de banque pour payer;MEDIUM;Thème : moyens de paiement | Type : familier | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : c quoi la diff entre un cheque barré et un cheque de banque pour payer une voiture ?;"Réponse attendue : Présenter les différences de garantie entre chèque barré, certifié et chèque de banque.
+Points obligatoires : chèque
+Sources attendues : F2403 (Quelle est la différence entre chèque barré, certifié ou chèque de banque ?)";redaction_manuelle;familier
+REC-060 [crédit consommation] - comment ca marche un credit revolving ou credit renouvelable svp ?;MEDIUM;Thème : crédit consommation | Type : familier | Origine : redaction_manuelle | Comportement : repondre;1;Question posée au chatbot RAG : comment ca marche un credit revolving ou credit renouvelable svp ?;"Réponse attendue : Le crédit renouvelable met à disposition une réserve d'argent réutilisable au fil des remboursements.
+Points obligatoires : crédit renouvelable
+Sources attendues : F2436 (Crédit renouvelable ou crédit revolving)";redaction_manuelle;familier
