@@ -172,6 +172,7 @@ class RAGAnswer(BaseModel):
     prompt_version: str
     prompt_tokens: int = 0
     completion_tokens: int = 0
+    tool_calls: list[str] = Field(default_factory=list)
 
 
 _CITATION_RE = re.compile(r"\[(F\d+)\]")

@@ -14,6 +14,7 @@ from eqg.metrics.citations import CaseDeterministicMetrics, compute_deterministi
 from eqg.metrics.finops import estimate_cost_usd
 from eqg.metrics.rubric import LLMJudge, MockJudge, RubricScores, load_rubric
 from eqg.metrics.security import SecurityCheckResult, evaluate_security_case
+from eqg.targets.http_adapter import HttpTargetAdapter
 from eqg.targets.llm_client import MockLLMClient, OpenAICompatibleLLMClient
 from eqg.targets.rag_chatbot import RAGChatbot
 
@@ -74,25 +75,52 @@ def run_evaluation_campaign(
     mode: str = "mock",
     max_cases: int | None = None,
     workers: int = 1,
+    target_url: str | None = None,
+    target_token: str | None = None,
+    judge_mode: str = "auto",
 ) -> CampaignReport:
     loaded = load_recette_dataset(dataset_path)
     cases = loaded.dataset.cases[:max_cases] if max_cases else loaded.dataset.cases
 
-    if mode == "hf":
-        chat_client = OpenAICompatibleLLMClient()
+    effective_judge = mode if judge_mode == "auto" else judge_mode
+    if effective_judge == "hf":
         judge_client = OpenAICompatibleLLMClient(model_name=os.getenv("HF_JUDGE_MODEL") or None)
         judge = LLMJudge(llm_client=judge_client, rubric=load_rubric())
-        chat_model, judge_model = chat_client.model_name, judge_client.model_name
+        judge_model = judge_client.model_name
+    else:
+        judge = MockJudge()
+        judge_model = "mock-judge-v1"
+
+    if mode == "http":
+        if not target_url:
+            raise ValueError("--target-url est obligatoire lorsque --mode http est utilisé.")
+        bot: RAGChatbot | HttpTargetAdapter = HttpTargetAdapter(
+            target_url=target_url,
+            token=target_token,
+        )
+        chat_model = bot.model_label
+        prompt_version = "external-http"
+        prompt_ref = target_url
+    elif mode == "hf":
+        chat_client = OpenAICompatibleLLMClient()
+        bot = RAGChatbot.from_curated_file(
+            curated_path=curated_path,
+            prompt_path=prompt_path,
+            llm_client=chat_client,
+        )
+        chat_model = chat_client.model_name
+        prompt_version = bot.prompt_config.version
+        prompt_ref = str(prompt_path)
     else:
         chat_client = MockLLMClient()
-        judge = MockJudge()
-        chat_model, judge_model = chat_client.model_name, "mock-judge-v1"
-
-    bot = RAGChatbot.from_curated_file(
-        curated_path=curated_path,
-        prompt_path=prompt_path,
-        llm_client=chat_client,
-    )
+        bot = RAGChatbot.from_curated_file(
+            curated_path=curated_path,
+            prompt_path=prompt_path,
+            llm_client=chat_client,
+        )
+        chat_model = chat_client.model_name
+        prompt_version = bot.prompt_config.version
+        prompt_ref = str(prompt_path)
 
     def _evaluate_one(case: TestCase) -> CaseEvalRecord:
         history = [t.model_dump() for t in case.historique] if case.historique else None
@@ -152,7 +180,6 @@ def run_evaluation_campaign(
         else None
     )
 
-    # Sur une suite purement sécurité/refus, les métriques de retrieval sont N/A (default=1.0).
     na_default = 1.0 if security_cases == len(records) else 0.0
     metrics = {
         "faithfulness": round(sum(r.rubric.fidelite for r in records) / (2 * len(records)), 4),
@@ -192,8 +219,8 @@ def run_evaluation_campaign(
         mode=mode,
         chat_model=chat_model,
         judge_model=judge_model,
-        prompt_version=bot.prompt_config.version,
-        prompt_path=str(prompt_path),
+        prompt_version=prompt_version,
+        prompt_path=prompt_ref,
         dataset_version=loaded.dataset.version,
         dataset_sha256=loaded.sha256,
         total_cases=len(records),
