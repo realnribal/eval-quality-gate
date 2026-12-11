@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>eval-quality-gate — Benchmark Multi-Modèles &amp; FinOps</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      margin: 32px;
+    }
+    h1 { margin-bottom: 4px; }
+    .sub { color: #475569; margin-bottom: 24px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    th { background: #0f172a; color: #f8fafc; font-weight: 600; }
+    tr:hover { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <h1>Benchmark Multi-Modèles &amp; FinOps</h1>
+  <p class="sub">
+    Comparaison Qualité, Latence (P50 / P95) et Coût estimé (2 campagnes).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Modèle Chatbot</th>
+        <th>Prompt</th>
+        <th>Décision</th>
+        <th>Fidélité</th>
+        <th>Exhaustivité</th>
+        <th>Citations</th>
+        <th>Hallucinations</th>
+        <th>Latence P50 / P95</th>
+        <th>Tokens</th>
+        <th>Coût estimé</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>meta-llama/Llama-3.1-8B-Instruct:cheapest</strong><br><small style='color:#64748b'>Juge : Qwen/Qwen2.5-72B-Instruct:cheapest</small></td><td>3.0</td><td><span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px;">GO avec réserves</span></td><td>94.2 %</td><td>82.5 %</td><td>61.5 %</td><td>1.7 %</td><td>3397 ms / 13325 ms</td><td>75,886</td><td><strong>$0.0042</strong></td></tr><tr><td><strong>meta-llama/Llama-3.3-70B-Instruct:cheapest</strong><br><small style='color:#64748b'>Juge : Qwen/Qwen2.5-72B-Instruct:cheapest</small></td><td>3.0</td><td><span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px;">GO avec réserves</span></td><td>100.0 %</td><td>94.2 %</td><td>84.6 %</td><td>0.0 %</td><td>14955 ms / 36332 ms</td><td>78,291</td><td><strong>$0.0207</strong></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

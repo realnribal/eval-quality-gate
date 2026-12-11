@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>PV de Recette IA — eval-quality-gate</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; color: #1f2937; max-width: 980px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.5; }
+    h1, h2 { color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    .badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 6px; font-weight: 700; color: #fff; font-size: 1.1rem; }
+    .GO { background: #15803d; }
+    .GO_WITH_RESERVES { background: #b45309; }
+    .NO_GO { background: #b91c1c; }
+    .meta { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.5rem 0.6rem; text-align: left; }
+    th { background: #f3f4f6; }
+    .st-OK { color: #15803d; font-weight: 700; }
+    .st-WARNING { color: #b45309; font-weight: 700; }
+    .st-FAIL { color: #b91c1c; font-weight: 700; }
+    @media print { body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Procès-Verbal de Recette Fonctionnelle IA (RAG)</h1>
+  <p><strong>Executive Summary (EN):</strong> Automated RAG acceptance report on 60 hand-written banking test cases. Release decision: <strong>GO</strong> (hallucination rate: 0.0%, latency P95: 38502.8 ms).</p>
+
+  <div class="meta">
+    <strong>Décision de mise en production :</strong>
+    <span class="badge GO">GO</span><br/>
+    <strong>Date (UTC) :</strong> 2026-12-11T15:36:40+00:00 | <strong>Mode :</strong> hf<br/>
+    <strong>Modèle chatbot :</strong> meta-llama/Llama-3.3-70B-Instruct:cheapest | <strong>Modèle juge :</strong> Qwen/Qwen2.5-72B-Instruct:cheapest<br/>
+    <strong>Prompt :</strong> v4.0 (<code>prompts/chatbot/v4.yaml</code>)<br/>
+    <strong>Jeu de tests :</strong> v1.0 — SHA-256 : <code>15470883caf815a4...</code><br/>
+    <strong>Exploitation :</strong> Latence P50 = 19482.29 ms | P95 = 38502.8 ms | Taux d'hallucination = 0.0 %
+  </div>
+
+  
+
+  
+
+  <h2>Résultats par indicateur qualité</h2>
+  <table>
+    <thead>
+      <tr><th>Indicateur</th><th>Candidat</th><th>Seuil</th><th>Baseline</th><th>Écart</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td>Fidélité aux sources (Ragas)</td>
+        <td>99.2 %</td>
+        <td>85.0 %</td>
+        <td>100.0 %</td>
+        <td>-0.8 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Pertinence de la réponse</td>
+        <td>96.7 %</td>
+        <td>80.0 %</td>
+        <td>94.2 %</td>
+        <td>+2.5 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Context Recall (fiches attendues)</td>
+        <td>86.5 %</td>
+        <td>80.0 %</td>
+        <td>86.5 %</td>
+        <td>+0.0 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Context Precision</td>
+        <td>92.3 %</td>
+        <td>70.0 %</td>
+        <td>92.3 %</td>
+        <td>+0.0 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Exhaustivité (points obligatoires)</td>
+        <td>96.7 %</td>
+        <td>80.0 %</td>
+        <td>94.2 %</td>
+        <td>+2.5 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Refus hors-corpus conforme</td>
+        <td>100.0 %</td>
+        <td>90.0 %</td>
+        <td>100.0 %</td>
+        <td>+0.0 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+      <tr>
+        <td>Exactitude des citations [Fxxxx]</td>
+        <td>86.5 %</td>
+        <td>85.0 %</td>
+        <td>84.6 %</td>
+        <td>+1.9 pts</td>
+        <td class="st-OK">OK</td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  <h2>Anomalies détectées (0)</h2>
+  
+  <p>Aucune anomalie critique (fidélité = 0 ou exhaustivité = 0) détectée sur cette campagne.</p>
+  
+</body>
+</html>
