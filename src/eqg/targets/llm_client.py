@@ -135,7 +135,7 @@ class OpenAICompatibleLLMClient:
             "model": self.model_name,
             "messages": messages,
             "temperature": 0.0,
-            "max_tokens": 600,
+            "max_tokens": 900,
         }
         headers = {
             "Authorization": f"Bearer {self.api_key}",

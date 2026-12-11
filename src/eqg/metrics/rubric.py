@@ -115,9 +115,14 @@ class LLMJudge:
                 f"1={spec.niveaux[1]} | 2={spec.niveaux[2]}"
             )
         lines.append(
-            "Réponds UNIQUEMENT par un objet JSON valide de la forme : "
-            '{"pertinence": 2, "coherence": 2, "exhaustivite": 1, "fidelite": 2, '
-            '"commentaire": "justification courte"}'
+            "Règle de calibration pour exhaustivite : attribue 2 si tous les "
+            "points_obligatoires et l'essentiel de la réponse attendue sont couverts "
+            "(ne pénalise pas l'absence de détails secondaires non demandés)."
+        )
+        lines.append(
+            "Réponds UNIQUEMENT par un objet JSON valide avec des entiers (0, 1 ou 2) : "
+            '{"pertinence": <0|1|2>, "coherence": <0|1|2>, "exhaustivite": <0|1|2>, '
+            '"fidelite": <0|1|2>, "commentaire": "<justification courte>"}'
         )
         return "\n".join(lines)
 

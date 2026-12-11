@@ -233,6 +233,7 @@ class RAGChatbot:
         min_score: float = 0.18,
     ) -> None:
         self.documents = documents
+        self._doc_by_id = {d.doc_id: d for d in documents}
         self.prompt_config = prompt_config
         self.llm_client: LLMClient = llm_client or MockLLMClient()
         self.top_k = top_k
@@ -306,7 +307,15 @@ class RAGChatbot:
         if not retrieved:
             user_prompt = f"Contexte : AUCUNE_SOURCE_PERTINENTE\n\nQuestion : {question}"
         else:
-            context_blocks = [f"[{c.doc_id}] ({c.title}) : {c.text}" for c in retrieved]
+            seen_ids: list[str] = []
+            context_blocks: list[str] = []
+            for c in retrieved:
+                if c.doc_id in seen_ids:
+                    continue
+                seen_ids.append(c.doc_id)
+                doc = self._doc_by_id.get(c.doc_id)
+                full_text = " ".join((doc.content if doc else c.text).split())[:3500]
+                context_blocks.append(f"[{c.doc_id}] ({c.title}) : {full_text}")
             context_str = "\n".join(context_blocks)
             user_prompt = f"Contexte :\n{context_str}\n\nQuestion : {question}"
 
