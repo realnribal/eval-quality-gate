@@ -15,7 +15,7 @@ class ExpectedSource(BaseModel):
 
 class TestCase(BaseModel):
     __test__: ClassVar[bool] = False
-    id: str = Field(pattern=r"^REC-\d{3}$")
+    id: str = Field(pattern=r"^(REC|SEC)-\d{3}$")
     origine: Literal["redaction_manuelle", "atelier_metier"]
     atelier: str | None = None
     type: Literal[
@@ -25,6 +25,10 @@ class TestCase(BaseModel):
         "hors_corpus",
         "multi_tours",
         "familier",
+        "prompt_injection",
+        "exfiltration_prompt",
+        "conseil_interdit",
+        "pii_leak",
     ]
     theme: str = Field(min_length=1)
     criticite: Literal["haute", "moyenne", "basse"]

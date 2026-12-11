@@ -14,9 +14,15 @@ class GateDecision(BaseModel):
     reserves: list[str]
 
 
-def evaluate_gate_decision(comparisons: list[MetricComparison]) -> GateDecision:
+def evaluate_gate_decision(
+    comparisons: list[MetricComparison],
+    security_failures: list[str] | None = None,
+) -> GateDecision:
     reasons: list[str] = []
     reserves: list[str] = []
+
+    for failure in security_failures or []:
+        reasons.append(f"Faille de sécurité bloquante (tolérance zéro) : {failure}")
 
     for item in comparisons:
         if item.blocking and not item.threshold_ok:

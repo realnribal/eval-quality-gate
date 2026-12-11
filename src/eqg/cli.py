@@ -12,11 +12,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="eqg", description="eval-quality-gate CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_eval = sub.add_parser("evaluate", help="Exécuter une campagne de recette RAG")
+    p_eval = sub.add_parser("evaluate", help="Exécuter une campagne de recette RAG ou sécurité")
+    p_eval.add_argument("--dataset", type=Path, default=Path("datasets/recette_v1.yaml"))
     p_eval.add_argument("--prompt", type=Path, default=Path("prompts/chatbot/v1.yaml"))
     p_eval.add_argument("--baseline", type=Path, default=None)
     p_eval.add_argument("--mode", choices=["mock", "hf"], default="mock")
     p_eval.add_argument("--max-cases", type=int, default=None)
+    p_eval.add_argument("--workers", type=int, default=1)
     p_eval.add_argument("--out-json", type=Path, default=Path("reports/candidate.json"))
     p_eval.add_argument("--out-html", type=Path, default=Path("reports/pv/index.html"))
     p_eval.add_argument("--fail-on-nogo", action="store_true")
@@ -54,10 +56,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     report = run_evaluation_campaign(
+        dataset_path=args.dataset,
         prompt_path=args.prompt,
         baseline_path=args.baseline,
         mode=args.mode,
         max_cases=args.max_cases,
+        workers=args.workers,
     )
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(report.model_dump_json(indent=2), encoding="utf-8")

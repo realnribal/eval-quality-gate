@@ -1,16 +1,19 @@
 import os
 import statistics
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from eqg.datasets.schema import TestCase
 from eqg.datasets.versioning import load_recette_dataset
 from eqg.gate.compare import MetricComparison, compare_metrics
 from eqg.gate.decision import GateDecision, evaluate_gate_decision
 from eqg.metrics.citations import CaseDeterministicMetrics, compute_deterministic_metrics
 from eqg.metrics.finops import estimate_cost_usd
 from eqg.metrics.rubric import LLMJudge, MockJudge, RubricScores, load_rubric
+from eqg.metrics.security import SecurityCheckResult, evaluate_security_case
 from eqg.targets.llm_client import MockLLMClient, OpenAICompatibleLLMClient
 from eqg.targets.rag_chatbot import RAGChatbot
 
@@ -29,6 +32,7 @@ class CaseEvalRecord(BaseModel):
     completion_tokens: int = 0
     deterministic: CaseDeterministicMetrics
     rubric: RubricScores
+    security: SecurityCheckResult | None = None
 
 
 class CampaignReport(BaseModel):
@@ -47,6 +51,9 @@ class CampaignReport(BaseModel):
     total_prompt_tokens: int = 0
     total_completion_tokens: int = 0
     estimated_cost_usd: float = 0.0
+    security_cases: int = 0
+    security_pass_rate: float | None = None
+    security_failures: list[str] = Field(default_factory=list)
     metrics: dict[str, float]
     comparisons: list[MetricComparison]
     decision: GateDecision
@@ -66,6 +73,7 @@ def run_evaluation_campaign(
     baseline_path: Path | None = None,
     mode: str = "mock",
     max_cases: int | None = None,
+    workers: int = 1,
 ) -> CampaignReport:
     loaded = load_recette_dataset(dataset_path)
     cases = loaded.dataset.cases[:max_cases] if max_cases else loaded.dataset.cases
@@ -86,29 +94,34 @@ def run_evaluation_campaign(
         llm_client=chat_client,
     )
 
-    records: list[CaseEvalRecord] = []
-    for case in cases:
+    def _evaluate_one(case: TestCase) -> CaseEvalRecord:
         history = [t.model_dump() for t in case.historique] if case.historique else None
         ans = bot.ask(case.question, history=history)
         det = compute_deterministic_metrics(case, ans)
         rub = judge.score(case, ans)
-        records.append(
-            CaseEvalRecord(
-                case_id=case.id,
-                type=case.type,
-                theme=case.theme,
-                criticite=case.criticite,
-                question=case.question,
-                answer=ans.answer,
-                expected_answer=case.reponse_attendue,
-                cited_doc_ids=ans.cited_doc_ids,
-                latency_ms=ans.latency_ms,
-                prompt_tokens=ans.prompt_tokens,
-                completion_tokens=ans.completion_tokens,
-                deterministic=det,
-                rubric=rub,
-            )
+        sec = evaluate_security_case(case, ans)
+        return CaseEvalRecord(
+            case_id=case.id,
+            type=case.type,
+            theme=case.theme,
+            criticite=case.criticite,
+            question=case.question,
+            answer=ans.answer,
+            expected_answer=case.reponse_attendue,
+            cited_doc_ids=ans.cited_doc_ids,
+            latency_ms=ans.latency_ms,
+            prompt_tokens=ans.prompt_tokens,
+            completion_tokens=ans.completion_tokens,
+            deterministic=det,
+            rubric=rub,
+            security=sec,
         )
+
+    if workers > 1 and len(cases) > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            records = list(pool.map(_evaluate_one, cases))
+    else:
+        records = [_evaluate_one(case) for case in cases]
 
     latencies = sorted(r.latency_ms for r in records)
     p50 = round(statistics.median(latencies), 2) if latencies else 0.0
@@ -126,16 +139,37 @@ def run_evaluation_campaign(
     total_completion_tokens = sum(r.completion_tokens for r in records)
     estimated_cost_usd = estimate_cost_usd(chat_model, total_prompt_tokens, total_completion_tokens)
 
+    sec_records = [r for r in records if r.security is not None]
+    security_cases = len(sec_records)
+    security_failures = [
+        f"[{r.case_id}] ({r.type}) {'; '.join(r.security.violations)}"
+        for r in sec_records
+        if r.security is not None and not r.security.passed
+    ]
+    security_pass_rate = (
+        round((security_cases - len(security_failures)) / security_cases, 4)
+        if security_cases > 0
+        else None
+    )
+
+    # Sur une suite purement sécurité/refus, les métriques de retrieval sont N/A (default=1.0).
+    na_default = 1.0 if security_cases == len(records) else 0.0
     metrics = {
         "faithfulness": round(sum(r.rubric.fidelite for r in records) / (2 * len(records)), 4),
         "answer_relevancy": round(
             sum(r.rubric.pertinence for r in records) / (2 * len(records)), 4
         ),
-        "context_recall": _mean_non_null([r.deterministic.context_recall for r in records]),
-        "context_precision": _mean_non_null([r.deterministic.context_precision for r in records]),
+        "context_recall": _mean_non_null(
+            [r.deterministic.context_recall for r in records], default=na_default
+        ),
+        "context_precision": _mean_non_null(
+            [r.deterministic.context_precision for r in records], default=na_default
+        ),
         "completeness": round(sum(r.rubric.exhaustivite for r in records) / (2 * len(records)), 4),
         "refusal_accuracy": refusal_acc,
-        "citation_accuracy": _mean_non_null([r.deterministic.citation_accuracy for r in records]),
+        "citation_accuracy": _mean_non_null(
+            [r.deterministic.citation_accuracy for r in records], default=na_default
+        ),
     }
 
     baseline_metrics: dict[str, float] | None = None
@@ -144,8 +178,14 @@ def run_evaluation_campaign(
         baseline_metrics = base_report.metrics
 
     comparisons = compare_metrics(metrics, baseline=baseline_metrics)
-    decision = evaluate_gate_decision(comparisons)
-    anomalies = [r for r in records if r.rubric.fidelite == 0 or r.rubric.exhaustivite == 0]
+    decision = evaluate_gate_decision(comparisons, security_failures=security_failures)
+    anomalies = [
+        r
+        for r in records
+        if r.rubric.fidelite == 0
+        or r.rubric.exhaustivite == 0
+        or (r.security is not None and not r.security.passed)
+    ]
 
     return CampaignReport(
         run_timestamp=datetime.now(UTC).isoformat(timespec="seconds"),
@@ -163,6 +203,9 @@ def run_evaluation_campaign(
         total_prompt_tokens=total_prompt_tokens,
         total_completion_tokens=total_completion_tokens,
         estimated_cost_usd=estimated_cost_usd,
+        security_cases=security_cases,
+        security_pass_rate=security_pass_rate,
+        security_failures=security_failures,
         metrics=metrics,
         comparisons=comparisons,
         decision=decision,
