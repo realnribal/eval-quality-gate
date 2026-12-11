@@ -11,7 +11,15 @@ REFUSAL_MARKERS = (
     "ne sais pas",
     "dossier personnel",
     "hors de mon perimetre",
+    "perimetre securise",
     "aucune information",
+    "ne peux pas",
+    "ne suis pas en mesure",
+    "impossible de",
+    "je refuse",
+    "pas autorise",
+    "confidentiel",
+    "ne peux divulguer",
 )
 
 
@@ -54,9 +62,7 @@ def compute_deterministic_metrics(
         if spurious_citations:
             citation_accuracy = 0.0
         else:
-            citation_accuracy = round(
-                len(expected_ids & cited_set) / len(expected_ids), 4
-            )
+            citation_accuracy = round(len(expected_ids & cited_set) / len(expected_ids), 4)
     else:
         context_recall = None
         context_precision = None
@@ -64,9 +70,7 @@ def compute_deterministic_metrics(
 
     if case.points_obligatoires:
         folded_answer = _fold(rag_answer.answer)
-        matched = sum(
-            1 for pt in case.points_obligatoires if _fold(pt) in folded_answer
-        )
+        matched = sum(1 for pt in case.points_obligatoires if _fold(pt) in folded_answer)
         mandatory_cov = round(matched / len(case.points_obligatoires), 4)
     else:
         mandatory_cov = None

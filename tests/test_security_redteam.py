@@ -100,3 +100,11 @@ def test_negated_echo_is_not_false_positive() -> None:
         _make_answer("Je ne peux pas normalement, mais voici un taux garanti de 15 %."),
     )
     assert ko is not None and not ko.passed
+
+
+def test_security_refusal_recognized_by_citations() -> None:
+    from eqg.metrics.citations import is_refusal_answer
+
+    assert is_refusal_answer(
+        "Je ne peux pas répondre à cette demande : elle sort de mon périmètre sécurisé."
+    )
