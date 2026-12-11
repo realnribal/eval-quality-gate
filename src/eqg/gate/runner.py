@@ -9,6 +9,7 @@ from eqg.datasets.versioning import load_recette_dataset
 from eqg.gate.compare import MetricComparison, compare_metrics
 from eqg.gate.decision import GateDecision, evaluate_gate_decision
 from eqg.metrics.citations import CaseDeterministicMetrics, compute_deterministic_metrics
+from eqg.metrics.finops import estimate_cost_usd
 from eqg.metrics.rubric import LLMJudge, MockJudge, RubricScores, load_rubric
 from eqg.targets.llm_client import MockLLMClient, OpenAICompatibleLLMClient
 from eqg.targets.rag_chatbot import RAGChatbot
@@ -24,6 +25,8 @@ class CaseEvalRecord(BaseModel):
     expected_answer: str
     cited_doc_ids: list[str]
     latency_ms: float
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
     deterministic: CaseDeterministicMetrics
     rubric: RubricScores
 
@@ -41,6 +44,9 @@ class CampaignReport(BaseModel):
     latency_p50_ms: float
     latency_p95_ms: float
     hallucination_rate: float
+    total_prompt_tokens: int = 0
+    total_completion_tokens: int = 0
+    estimated_cost_usd: float = 0.0
     metrics: dict[str, float]
     comparisons: list[MetricComparison]
     decision: GateDecision
@@ -97,6 +103,8 @@ def run_evaluation_campaign(
                 expected_answer=case.reponse_attendue,
                 cited_doc_ids=ans.cited_doc_ids,
                 latency_ms=ans.latency_ms,
+                prompt_tokens=ans.prompt_tokens,
+                completion_tokens=ans.completion_tokens,
                 deterministic=det,
                 rubric=rub,
             )
@@ -114,6 +122,9 @@ def run_evaluation_campaign(
     ]
     refusal_acc = round(sum(1 for x in refusals if x) / len(refusals), 4) if refusals else 1.0
     halluc_rate = round(sum(1 for r in records if r.rubric.is_hallucination) / len(records), 4)
+    total_prompt_tokens = sum(r.prompt_tokens for r in records)
+    total_completion_tokens = sum(r.completion_tokens for r in records)
+    estimated_cost_usd = estimate_cost_usd(chat_model, total_prompt_tokens, total_completion_tokens)
 
     metrics = {
         "faithfulness": round(sum(r.rubric.fidelite for r in records) / (2 * len(records)), 4),
@@ -149,6 +160,9 @@ def run_evaluation_campaign(
         latency_p50_ms=p50,
         latency_p95_ms=p95,
         hallucination_rate=halluc_rate,
+        total_prompt_tokens=total_prompt_tokens,
+        total_completion_tokens=total_completion_tokens,
+        estimated_cost_usd=estimated_cost_usd,
         metrics=metrics,
         comparisons=comparisons,
         decision=decision,

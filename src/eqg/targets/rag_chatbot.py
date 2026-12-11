@@ -170,6 +170,8 @@ class RAGAnswer(BaseModel):
     latency_ms: float
     model: str
     prompt_version: str
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
 
 
 _CITATION_RE = re.compile(r"\[(F\d+)\]")
@@ -326,4 +328,6 @@ class RAGChatbot:
             latency_ms=elapsed_ms,
             model=llm_res.model,
             prompt_version=self.prompt_config.version,
+            prompt_tokens=llm_res.prompt_tokens,
+            completion_tokens=llm_res.completion_tokens,
         )

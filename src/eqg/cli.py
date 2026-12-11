@@ -4,6 +4,7 @@ from pathlib import Path
 
 from eqg.datasets.squash_export import export_to_squash_csv
 from eqg.gate.runner import CampaignReport, run_evaluation_campaign
+from eqg.report.build_compare import write_compare_html
 from eqg.report.build_pv import write_pv_html
 
 
@@ -27,11 +28,23 @@ def main(argv: list[str] | None = None) -> int:
     p_rep.add_argument("--in-json", type=Path, required=True)
     p_rep.add_argument("--out-html", type=Path, default=Path("reports/pv/index.html"))
 
+    p_cmp = sub.add_parser("compare", help="Générer un tableau HTML comparatif multi-modèles")
+    p_cmp.add_argument("--reports", type=Path, nargs="+", required=True)
+    p_cmp.add_argument("--out-html", type=Path, default=Path("reports/pv/compare.html"))
+
     args = parser.parse_args(argv)
 
     if args.command == "export-squash":
         out = export_to_squash_csv(output_csv=args.out)
         print(f"Export Squash TM généré : {out}")
+        return 0
+
+    if args.command == "compare":
+        reps = [
+            CampaignReport.model_validate_json(p.read_text(encoding="utf-8")) for p in args.reports
+        ]
+        out = write_compare_html(reps, args.out_html)
+        print(f"Comparatif HTML généré : {out} ({len(reps)} campagnes)")
         return 0
 
     if args.command == "report":
