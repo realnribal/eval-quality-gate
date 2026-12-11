@@ -25,6 +25,7 @@ def main(argv: list[str] | None = None) -> int:
     p_eval.add_argument("--judge-mode", choices=["auto", "mock", "hf"], default="auto")
     p_eval.add_argument("--max-cases", type=int, default=None)
     p_eval.add_argument("--workers", type=int, default=1)
+    p_eval.add_argument("--trace-out", type=Path, default=None)
     p_eval.add_argument("--out-json", type=Path, default=Path("reports/candidate.json"))
     p_eval.add_argument("--out-html", type=Path, default=Path("reports/pv/index.html"))
     p_eval.add_argument("--fail-on-nogo", action="store_true")
@@ -88,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         target_url=args.target_url,
         target_token=args.target_token,
         judge_mode=args.judge_mode,
+        trace_file=args.trace_out,
     )
     args.out_json.parent.mkdir(parents=True, exist_ok=True)
     args.out_json.write_text(report.model_dump_json(indent=2), encoding="utf-8")
