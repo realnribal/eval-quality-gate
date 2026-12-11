@@ -14,3 +14,4 @@ qdrant_storage/
 # Local evaluation JSON artifacts & OTel JSONL dumps
 reports/*.json
 reports/*.jsonl
+reports/pv/*.html
