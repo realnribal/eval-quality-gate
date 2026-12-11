@@ -10,3 +10,7 @@ build/
 data/raw/*
 !data/raw/.gitkeep
 qdrant_storage/
+
+# Local evaluation JSON artifacts & OTel JSONL dumps
+reports/*.json
+reports/*.jsonl
