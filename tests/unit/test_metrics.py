@@ -16,9 +16,7 @@ def _nominal_case() -> TestCase:
         question="La banque peut-elle refuser l'ouverture d'un compte ?",
         reponse_attendue="Oui, avec remise d'une attestation de refus et droit au compte.",
         points_obligatoires=["attestation", "droit au compte"],
-        sources_attendues=[
-            ExpectedSource(doc_id="F2417", titre="Refus d'ouverture de compte")
-        ],
+        sources_attendues=[ExpectedSource(doc_id="F2417", titre="Refus d'ouverture de compte")],
         comportement_attendu="repondre",
     )
 

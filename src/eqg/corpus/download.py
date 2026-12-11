@@ -18,9 +18,7 @@ def parse_hf_rows(rows: list[dict], max_docs: int = 50) -> list[CorpusDocument]:
         row = entry.get("row", entry)
         doc_id = str(row.get("doc_id") or "").strip()
         title = str(row.get("title") or "").strip()
-        text = str(
-            row.get("chunk_text") or row.get("text") or row.get("content") or ""
-        ).strip()
+        text = str(row.get("chunk_text") or row.get("text") or row.get("content") or "").strip()
         if not doc_id or not title or not text:
             continue
 
@@ -60,7 +58,7 @@ def fetch_service_public_argent(
     max_docs: int = 50,
     timeout: float = 30.0,
 ) -> list[CorpusDocument]:
-    where_clause = quote(f'"theme"=\'{THEME_ARGENT}\'', safe="")
+    where_clause = quote(f"\"theme\"='{THEME_ARGENT}'", safe="")
     rows: list[dict] = []
     offset = 0
     page_size = 100
